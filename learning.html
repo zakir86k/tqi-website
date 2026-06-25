@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning library — Teacher Quality Institute</title>
+<meta name="description" content="A free Micro module for every TQI descriptor, Core substandard treatments, and Deep inquiry modules — all anchored to the descriptor index.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ─────────────────────── TOKENS (shared with home) ─────────────────────── */
+  :root {
+    --cream:        #F5F0E8;
+    --cream-deep:   #EDE5D7;
+    --paper:        #FBF8F2;
+    --ink:          #1A1815;
+    --ink-soft:     #3A352D;
+    --muted:        #6B6359;
+    --muted-2:      #8A8175;
+    --rule:         #DDD3C0;
+    --rule-soft:    #E8DFCC;
+    --accent:       oklch(62% 0.13 40);
+    --accent-deep:  oklch(54% 0.14 38);
+    --accent-soft:  oklch(92% 0.04 50);
+    --accent-ink:   oklch(28% 0.06 40);
+    --good:         oklch(52% 0.10 150);
+    --good-soft:    oklch(94% 0.04 150);
+
+    --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+    --sans:  "Geist", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    --mono:  "Geist Mono", ui-monospace, "SF Mono", monospace;
+
+    --maxw: 1240px;
+    --gutter: 32px;
+  }
+  [data-accent="olive"] {
+    --accent:       oklch(55% 0.10 120);
+    --accent-deep:  oklch(46% 0.10 120);
+    --accent-soft:  oklch(94% 0.03 120);
+    --accent-ink:   oklch(25% 0.05 120);
+  }
+  [data-accent="slate"] {
+    --accent:       oklch(50% 0.10 245);
+    --accent-deep:  oklch(42% 0.10 245);
+    --accent-soft:  oklch(94% 0.025 240);
+    --accent-ink:   oklch(24% 0.05 245);
+  }
+  [data-mode="dark"] {
+    --cream:        #1B1714;
+    --cream-deep:   #0F0D0B;
+    --paper:        #211C18;
+    --ink:          #F0E8DA;
+    --ink-soft:     #D6CEC1;
+    --muted:        #9A9080;
+    --muted-2:      #6F6759;
+    --rule:         #3A3329;
+    --rule-soft:    #2C2620;
+    --accent-soft:  #2A201A;
+    --good-soft:    #1C2419;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--cream);
+    font-size: 16px; line-height: 1.55;
+    letter-spacing: -0.005em;
+  }
+  body[data-serif="off"] .serif,
+  body[data-serif="off"] h1,
+  body[data-serif="off"] h2,
+  body[data-serif="off"] h3 { font-family: var(--sans); letter-spacing: -0.025em; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+  .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; }
+  .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  a { color: inherit; text-decoration: none; }
+  code.dcode { font-family: var(--mono); font-size: 0.85em; color: var(--accent-deep); background: var(--accent-soft); border: 1px solid var(--rule-soft); padding: 1px 7px; border-radius: 6px; white-space: nowrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--sans); font-size: 14px; font-weight: 500;
+    padding: 12px 22px; border-radius: 999px;
+    border: 1px solid var(--ink); background: var(--ink); color: var(--cream);
+    cursor: pointer; transition: all .18s ease;
+  }
+  .btn:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: white; }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .btn-accent { background: var(--accent); border-color: var(--accent); color: white; }
+  .btn-accent:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+  .arrow { font-family: var(--sans); font-weight: 300; transition: transform .2s ease; }
+  a:hover .arrow, .btn:hover .arrow { transform: translateX(3px); }
+
+  /* ─────────────────────── UTILITY BAR ─────────────────────── */
+  .util { background: var(--cream-deep); border-bottom: 1px solid var(--rule-soft); font-size: 13px; }
+  .util-inner { display: flex; align-items: center; justify-content: space-between; height: 40px; }
+  .util-links { display: flex; gap: 24px; }
+  .util-links a { color: var(--ink-soft); transition: color .15s; }
+  .util-links a:hover { color: var(--accent-deep); }
+  .util-right { display: flex; align-items: center; gap: 16px; color: var(--muted); }
+  .lang { display: inline-flex; gap: 2px; padding: 3px; background: var(--paper); border-radius: 999px; border: 1px solid var(--rule-soft); }
+  .lang button { border: 0; background: transparent; font-family: var(--sans); font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 999px; cursor: pointer; color: var(--muted); letter-spacing: 0.05em; }
+  .lang button.on { background: var(--ink); color: var(--cream); }
+
+  /* ─────────────────────── HEADER / NAV ─────────────────────── */
+  header.site { position: sticky; top: 0; z-index: 50; background: var(--cream); border-bottom: 1px solid var(--rule-soft); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+  .logo { display: flex; align-items: center; gap: 14px; }
+  .logo-mark { width: 44px; height: 44px; border-radius: 10px; background: var(--ink); color: var(--cream); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-weight: 600; font-size: 18px; letter-spacing: -0.02em; }
+  .logo-text { line-height: 1.15; }
+  .logo-name { font-family: var(--serif); font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
+  .logo-sub { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin-top: 2px; }
+
+  .nav-main { display: flex; align-items: center; gap: 2px; }
+  .nav-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; padding: 10px 14px; border-radius: 8px; color: var(--ink-soft); cursor: pointer; transition: all .15s; }
+  .nav-link:hover { background: var(--paper); color: var(--ink); }
+  .nav-link.active { background: var(--paper); color: var(--ink); }
+  .nav-link.active::after { content: ''; width: 5px; height: 5px; border-radius: 999px; background: var(--accent); margin-left: 2px; }
+
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+  .icon-btn { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--rule); background: var(--paper); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all .15s; }
+  .icon-btn:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .icon-btn svg { width: 16px; height: 16px; }
+
+  /* ─────────────────────── PAGE HERO ─────────────────────── */
+  .phero { background: var(--paper); border-bottom: 1px solid var(--rule-soft); padding: 36px 0 72px; }
+  .crumb { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 40px; display: flex; gap: 9px; align-items: center; flex-wrap: wrap; text-transform: uppercase; }
+  .crumb a:hover { color: var(--accent-deep); }
+  .crumb .sep { color: var(--rule); }
+  .crumb [aria-current="page"] { color: var(--accent-deep); }
+  .phero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: end; }
+  .phero .eyebrow { display: block; margin-bottom: 22px; }
+  .phero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 6vw, 76px); line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance; }
+  .phero h1 em { font-style: italic; color: var(--accent-deep); }
+  .phero-sub { font-family: var(--serif); font-size: 19px; line-height: 1.5; color: var(--ink-soft); margin-top: 24px; max-width: 60ch; text-wrap: pretty; }
+  .phero-meta { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; background: var(--cream); }
+  .phero-meta .row { display: flex; align-items: baseline; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--rule-soft); }
+  .phero-meta .row:last-child { border-bottom: 0; }
+  .phero-meta .n { font-family: var(--serif); font-size: 32px; line-height: 1; letter-spacing: -0.03em; }
+  .phero-meta .l { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); text-align: right; max-width: 18ch; }
+  .hero-langs { display: flex; gap: 8px; margin-top: 22px; flex-wrap: wrap; }
+  .hero-langs .pill { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--accent-deep); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 14px; white-space: nowrap; }
+
+  /* ─────────────────────── SECTION ─────────────────────── */
+  section.block { padding: 96px 0; }
+  section.alt { background: var(--paper); border-top: 1px solid var(--rule-soft); border-bottom: 1px solid var(--rule-soft); }
+  section.dark { background: var(--ink); color: var(--cream); }
+  section.dark .eyebrow { color: oklch(82% 0.06 50); }
+  section.dark .sec-title { color: var(--cream); }
+  section.dark .sec-sub { color: rgba(245,240,232,0.7); }
+  .sec-head { margin-bottom: 48px; max-width: 760px; }
+  .sec-head .eyebrow { display: block; margin-bottom: 16px; }
+  .sec-title { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+  .sec-sub { margin-top: 16px; max-width: 68ch; font-size: 17px; color: var(--muted); line-height: 1.6; text-wrap: pretty; }
+
+  /* sample banner */
+  .sample-banner { display: flex; align-items: flex-start; gap: 14px; background: var(--accent-soft); border: 1px solid var(--rule-soft); border-radius: 12px; padding: 14px 18px; font-size: 13.5px; color: var(--ink-soft); margin-bottom: 28px; line-height: 1.5; }
+  .sample-banner .ic { font-family: var(--mono); font-weight: 500; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-deep); border: 1px solid var(--accent); border-radius: 999px; padding: 4px 10px; white-space: nowrap; margin-top: 1px; }
+  .sample-banner b { color: var(--ink); font-weight: 600; }
+
+  /* ─────────────────────── TIER BLOCKS ─────────────────────── */
+  .tierblock { background: var(--paper); border: 1px solid var(--rule-soft); border-radius: 20px; padding: 36px; margin-bottom: 20px; }
+  .tierblock:last-child { margin-bottom: 0; }
+  .tb-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .tb-head h3 { font-family: var(--serif); font-size: 34px; font-weight: 400; letter-spacing: -0.025em; }
+  .tier-access { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 11px; border-radius: 999px; font-weight: 500; }
+  .access-open { background: var(--good-soft); color: var(--good); border: 1px solid color-mix(in oklch, var(--good) 30%, transparent); }
+  .access-prem { background: var(--accent-soft); color: var(--accent-deep); border: 1px solid var(--rule); }
+  .tb-grain { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: auto; }
+  .tb-body { display: grid; grid-template-columns: 1fr 1.25fr; gap: 36px; margin-top: 28px; align-items: start; }
+  .tb-desc { font-size: 15px; color: var(--ink-soft); line-height: 1.65; }
+  .tb-desc p + p { margin-top: 14px; }
+  .tb-desc .ex { margin-top: 18px; font-family: var(--mono); font-size: 11.5px; color: var(--accent-deep); }
+  .tier-browse { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-size: 14px; font-weight: 500; color: var(--ink); border-bottom: 1px solid var(--rule); padding-bottom: 2px; transition: all .15s; }
+  .tier-browse:hover { color: var(--accent-deep); border-color: var(--accent); }
+
+  /* anatomy */
+  .anat { background: var(--cream); border: 1px solid var(--rule-soft); border-radius: 14px; padding: 22px; }
+  .anat-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+  .anat-label em { font-style: normal; color: var(--accent-deep); }
+  .zone { background: var(--paper); border: 1px solid var(--rule-soft); border-radius: 10px; padding: 14px 16px; position: relative; }
+  .zone + .zone { margin-top: 22px; }
+  .zone + .zone::before { content: '↓'; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); color: var(--accent-deep); font-size: 13px; line-height: 1; }
+  .zone .zn { font-family: var(--mono); font-size: 9.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 5px; }
+  .zone .zt { font-family: var(--serif); font-weight: 500; font-size: 15px; }
+  .zone .zd { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+  .prog-strip { display: grid; grid-template-columns: repeat(5,1fr); gap: 5px; margin-top: 10px; }
+  .prog-cell { background: var(--cream); border: 1px solid var(--rule-soft); border-radius: 7px; padding: 8px 5px; text-align: center; }
+  .prog-cell.focus { background: var(--accent-soft); border-color: var(--accent); }
+  .prog-cell .code { font-family: var(--mono); font-size: 9.5px; color: var(--accent-deep); }
+  .prog-cell .st { display: block; font-size: 9.5px; color: var(--muted); margin-top: 3px; line-height: 1.25; }
+  .core-sec { display: flex; align-items: center; gap: 12px; background: var(--paper); border: 1px solid var(--rule-soft); border-radius: 9px; padding: 11px 15px; }
+  .core-sec + .core-sec { margin-top: 7px; }
+  .core-sec .anchor { font-family: var(--mono); font-size: 11px; color: var(--accent-deep); white-space: nowrap; }
+  .core-sec .cl { font-family: var(--serif); font-size: 14px; font-weight: 500; }
+  .core-sec .cd { font-size: 11.5px; color: var(--muted); margin-left: auto; text-align: right; }
+  .deep-themes { display: flex; flex-direction: column; gap: 7px; }
+  .deep-th { display: flex; align-items: center; gap: 12px; background: var(--paper); border: 1px solid var(--rule-soft); border-radius: 9px; padding: 12px 15px; }
+  .deep-th .anchor { font-family: var(--mono); font-size: 11px; color: var(--accent-deep); white-space: nowrap; }
+  .deep-th .dl { font-family: var(--serif); font-size: 14px; font-weight: 500; }
+  .deep-th .dk { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-left: auto; white-space: nowrap; }
+
+  /* ─────────────────────── SUPPORTING MATERIALS ─────────────────────── */
+  .fam-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+  .fam { background: var(--cream); border: 1px solid var(--rule-soft); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; transition: all .22s; cursor: pointer; }
+  .fam:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .fam h3 { font-family: var(--serif); font-size: 19px; font-weight: 400; letter-spacing: -0.015em; margin-bottom: 10px; line-height: 1.2; text-wrap: balance; }
+  .fam p { font-size: 13.5px; color: var(--muted); line-height: 1.55; flex: 1; }
+  .fam .chip { margin-top: 18px; align-self: flex-start; font-family: var(--mono); font-size: 10.5px; color: var(--accent-deep); background: var(--accent-soft); border: 1px solid var(--rule-soft); border-radius: 7px; padding: 4px 9px; white-space: nowrap; }
+
+  /* ─────────────────────── PRINCIPLES ─────────────────────── */
+  .prin-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .prin { background: rgba(245,240,232,0.05); border: 1px solid rgba(245,240,232,0.14); border-radius: 16px; padding: 28px; }
+  .prin .pk { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: oklch(82% 0.06 50); margin-bottom: 12px; }
+  .prin h3 { font-family: var(--serif); font-size: 22px; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .prin p { font-size: 14px; color: rgba(245,240,232,0.72); line-height: 1.6; }
+
+  /* ─────────────────────── PERSONALISED PATH ─────────────────────── */
+  .path-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 44px; align-items: start; }
+  .path-steps { display: flex; flex-direction: column; }
+  .pstep { display: grid; grid-template-columns: 48px 1fr; gap: 18px; position: relative; padding-bottom: 28px; }
+  .pstep:last-child { padding-bottom: 0; }
+  .pstep::before { content: ''; position: absolute; left: 23px; top: 50px; bottom: 0; width: 1.5px; background: var(--rule); }
+  .pstep:last-child::before { display: none; }
+  .pstep .circ { width: 48px; height: 48px; border-radius: 50%; background: var(--paper); border: 1px solid var(--rule); display: grid; place-items: center; font-family: var(--mono); font-weight: 500; font-size: 15px; }
+  .pstep.gold .circ { background: var(--accent); border-color: var(--accent); color: white; }
+  .pstep h3 { font-family: var(--serif); font-size: 20px; font-weight: 400; letter-spacing: -0.02em; margin: 8px 0 5px; }
+  .pstep p { font-size: 14.5px; color: var(--muted); line-height: 1.6; }
+  .path-card { background: var(--paper); border: 1px solid var(--rule-soft); border-radius: 18px; padding: 28px; }
+  .path-card .pc-head { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .path-card .pc-title { font-family: var(--serif); font-size: 22px; font-weight: 400; letter-spacing: -0.02em; }
+  .path-card .pc-flag { font-family: var(--mono); font-size: 12px; color: var(--accent-deep); margin: 10px 0 18px; }
+  .path-item { display: grid; grid-template-columns: auto 1fr auto; gap: 13px; align-items: center; border: 1px solid var(--rule-soft); border-radius: 10px; padding: 12px 14px; background: var(--cream); }
+  .path-item + .path-item { margin-top: 8px; }
+  .path-item .kind { font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .kind-micro { background: var(--good-soft); color: var(--good); border: 1px solid color-mix(in oklch, var(--good) 30%, transparent); }
+  .kind-core  { background: var(--accent-soft); color: var(--accent-deep); border: 1px solid var(--rule); }
+  .kind-tool  { background: oklch(94% 0.03 250); color: oklch(48% 0.10 250); border: 1px solid oklch(88% 0.04 250); }
+  .kind-port  { background: oklch(94% 0.03 310); color: oklch(48% 0.12 310); border: 1px solid oklch(88% 0.04 310); }
+  .path-item .pt { font-size: 13.5px; font-weight: 500; line-height: 1.35; }
+  .path-item .pt small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .path-item code { font-family: var(--mono); font-size: 11px; color: var(--accent-deep); white-space: nowrap; }
+
+  /* ─────────────────────── CTA ─────────────────────── */
+  .cta-band { text-align: center; }
+  .cta-band h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.5vw, 54px); line-height: 1.04; letter-spacing: -0.03em; max-width: 20ch; margin: 0 auto; text-wrap: balance; }
+  .cta-band h2 em { font-style: italic; color: oklch(82% 0.08 50); }
+  .cta-band p { margin: 18px auto 32px; max-width: 56ch; color: rgba(245,240,232,0.72); font-size: 17px; }
+  .cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .cta-band .btn-ghost { color: var(--cream); border-color: rgba(245,240,232,0.4); }
+  .cta-band .btn-ghost:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+
+  /* ─────────────────────── FOOTER ─────────────────────── */
+  footer { background: var(--cream-deep); padding: 80px 0 24px; margin-top: 96px; }
+  .foot-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 64px; }
+  .foot-brand .logo { margin-bottom: 20px; }
+  .foot-brand p { font-size: 14px; color: var(--muted); max-width: 320px; line-height: 1.6; }
+  .foot-col h4 { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 18px; }
+  .foot-col a { display: block; font-size: 14px; color: var(--ink-soft); margin-bottom: 10px; transition: color .12s; }
+  .foot-col a:hover { color: var(--accent-deep); }
+  .foot-bottom { border-top: 1px solid var(--rule); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; font-size: 12px; color: var(--muted); font-family: var(--mono); }
+  .foot-bottom-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .foot-bottom-links a:hover { color: var(--ink); }
+
+  /* ─────────────────────── TWEAKS PANEL ─────────────────────── */
+  #tweaks { position: fixed; bottom: 24px; right: 24px; background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 20px 40px -10px rgba(26,24,21,0.18); padding: 18px; width: 280px; font-family: var(--sans); font-size: 13px; z-index: 1000; display: none; }
+  #tweaks.open { display: block; }
+  #tweaks .tw-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  #tweaks h4 { font-family: var(--serif); font-size: 17px; font-weight: 500; }
+  #tweaks .tw-close { background: none; border: 0; cursor: pointer; color: var(--muted); font-size: 18px; line-height: 1; padding: 4px; }
+  #tweaks .tw-section { margin-bottom: 16px; }
+  #tweaks .tw-label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px; }
+  .tw-swatches { display: flex; gap: 8px; }
+  .tw-swatch { width: 32px; height: 32px; border-radius: 999px; cursor: pointer; border: 2px solid transparent; transition: all .15s; }
+  .tw-swatch.on { border-color: var(--ink); }
+  .tw-swatch[data-v="terracotta"] { background: oklch(62% 0.13 40); }
+  .tw-swatch[data-v="olive"]      { background: oklch(55% 0.10 120); }
+  .tw-swatch[data-v="slate"]      { background: oklch(50% 0.10 245); }
+  .tw-toggle-row { display: flex; gap: 6px; }
+  .tw-toggle { flex: 1; padding: 8px 12px; text-align: center; border: 1px solid var(--rule); border-radius: 999px; background: transparent; cursor: pointer; font-family: var(--sans); font-size: 12px; color: var(--ink-soft); transition: all .15s; }
+  .tw-toggle.on { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+
+  /* responsive */
+  @media (max-width: 1080px) {
+    .phero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .tb-body { grid-template-columns: 1fr; }
+    .path-grid { grid-template-columns: 1fr; gap: 32px; }
+    .fam-grid { grid-template-columns: 1fr 1fr; }
+    .prin-grid { grid-template-columns: 1fr; }
+    .foot-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 760px) {
+    :root { --gutter: 20px; }
+    .nav-main { display: none; }
+    .util-links { display: none; }
+    .fam-grid { grid-template-columns: 1fr; }
+    .prog-strip { grid-template-columns: repeat(5, minmax(0,1fr)); }
+    section.block { padding: 64px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  /* mega menu (ported) */
+  .nav-item { position: relative; }
+  .nav-link.open, .nav-link.current { background: var(--paper); color: var(--ink); }
+  .nav-main a.nav-link { text-decoration: none; white-space: nowrap; }
+  .caret { width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin-bottom: 3px; opacity: .55; transition: transform .2s; }
+  .nav-link.open .caret, .nav-item:hover .caret { transform: rotate(225deg); margin-bottom: -2px; }
+  .mega { position: absolute; top: 100%; left: -16px; background: var(--paper); border: 1px solid var(--rule-soft); border-radius: 16px; box-shadow: 0 24px 48px -16px rgba(26,24,21,0.12), 0 4px 12px -4px rgba(26,24,21,0.06); padding: 28px; min-width: 560px; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: all .18s ease; z-index: 10; }
+  .nav-item.open .mega, .nav-item:hover .mega { opacity: 1; visibility: visible; transform: translateY(4px); }
+  .mega.wide { min-width: 720px; left: -16px; }
+  .mega-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 32px; }
+  .mega.wide .mega-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .mega-section { padding: 10px 0; }
+  .mega-section .eyebrow { margin-bottom: 12px; display: block; }
+  .mega a.mega-link { display: block; padding: 8px 10px; border-radius: 8px; color: var(--ink-soft); font-size: 14px; font-weight: 500; transition: all .12s; }
+  .mega a.mega-link:hover { background: var(--cream); color: var(--ink); }
+  .mega a.mega-link .sub { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  .mega-feature { grid-column: span 1; background: var(--cream-deep); border-radius: 12px; padding: 20px; align-self: stretch; }
+  .mega-feature .feat-title { font-family: var(--serif); font-size: 18px; line-height: 1.25; margin: 8px 0 6px; }
+  .mega-feature .feat-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .mega-feature .feat-link { font-size: 13px; font-weight: 500; color: var(--accent-deep); }
+  .feat-link .arrow, .mega-link .arrow { color: var(--accent-deep); }
+
+</style>
+</head>
+<body data-accent="terracotta" data-serif="on" data-mode="light">
+
+<!-- ─────────────────────── UTILITY BAR ─────────────────────── -->
+<div class="util">
+  <div class="wrap util-inner">
+    <div class="util-links">
+      <a href="#">Tools &amp; resources</a>
+      <a href="#">Research &amp; evidence</a>
+      <a href="#">Workforce Data</a>
+      <a href="#">About TQI</a>
+      <a href="#">News &amp; media</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="util-right">
+      <div class="lang" id="lang">
+        <button class="on" data-lang="en">EN</button>
+        <button data-lang="ru">RU</button>
+        <button data-lang="kz">KZ</button>
+      </div>
+      <a href="#" style="font-weight:500;color:var(--ink-soft)">Join</a>
+      <span style="color:var(--rule)">·</span>
+      <a href="#" style="font-weight:500;color:var(--ink-soft)">Login</a>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────────── HEADER ─────────────────────── -->
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">T</div>
+      <div class="logo-text">
+        <div class="logo-name">Teacher Quality Institute</div>
+        <div class="logo-sub">Central Asia · Институт качества</div>
+      </div>
+    </a>
+    <nav class="nav-main">
+      <div class="nav-item">
+        <a class="nav-link" href="standards.html">Standards <span class="caret"></span></a>
+        <div class="mega wide">
+          <div class="mega-grid">
+            <div class="mega-section">
+              <span class="eyebrow">The framework</span>
+              <a class="mega-link" href="standards.html">All 10 standards</a>
+              <a class="mega-link" href="standards.html">The descriptor index</a>
+              <a class="mega-link" href="standards.html">6 domains of practice</a>
+              <a class="mega-link" href="standards.html">43 substandards · 440 descriptors</a>
+              <a class="mega-link" href="legal.html#glossary">Glossary</a>
+            </div>
+            <div class="mega-section">
+              <span class="eyebrow">Career stages</span>
+              <a class="mega-link" href="standards.html">Provisional<span class="sub">Entry to the profession</span></a>
+              <a class="mega-link" href="standards.html">Proficient<span class="sub">Independently effective</span></a>
+              <a class="mega-link" href="standards.html">Accomplished<span class="sub">Certifiable practice</span></a>
+              <a class="mega-link" href="standards.html">Leading<span class="sub">Regional influence</span></a>
+              <a class="mega-link" href="standards.html">Master Teacher<span class="sub">System-level leadership</span></a>
+            </div>
+            <div class="mega-feature">
+              <span class="eyebrow" style="color: var(--accent-deep)">Explore</span>
+              <div class="feat-title">A standard in detail</div>
+              <div class="feat-desc">See Standard 10 — Effective use of technology — broken down by substandard and career stage.</div>
+              <a href="standard-detail.html" class="feat-link">Open a standard page <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <a class="nav-link" href="assessment.html">Assessment <span class="caret"></span></a>
+        <div class="mega">
+          <div class="mega-grid">
+            <div class="mega-section">
+              <span class="eyebrow">The PSA</span>
+              <a class="mega-link" href="assessment.html">How it works</a>
+              <a class="mega-link" href="assessment.html#sample">Try a sample question</a>
+              <a class="mega-link" href="assessment.html#report">What your report shows</a>
+              <a class="mega-link" href="assessment.html#levels">The three instruments</a>
+            </div>
+            <div class="mega-feature">
+              <span class="eyebrow" style="color: var(--accent-deep)">Free diagnostic</span>
+              <div class="feat-title">Where does your practice sit?</div>
+              <div class="feat-desc">40 scenario questions, about 30 minutes. A profile across the framework's substandards — free.</div>
+              <a href="assessment.html" class="feat-link">Begin the assessment <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <a class="nav-link current" href="learning.html" aria-current="page">Learning <span class="caret"></span></a>
+        <div class="mega">
+          <div class="mega-grid">
+            <div class="mega-section">
+              <span class="eyebrow">The library</span>
+              <a class="mega-link" href="learning.html#tiers">Micro · Core · Deep</a>
+              <a class="mega-link" href="learning.html#materials">Supporting materials</a>
+              <a class="mega-link" href="learning.html#path">Your personalised path</a>
+              <a class="mega-link" href="learning.html#principles">How learning works</a>
+            </div>
+            <div class="mega-section">
+              <span class="eyebrow">Browse modules</span>
+              <a class="mega-link" href="library.html#micro">All 440 Micro modules</a>
+              <a class="mega-link" href="library.html#core">43 Core modules</a>
+              <a class="mega-link" href="library.html#deep">The Deep library</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <a class="nav-link" href="certification.html">Certification <span class="caret"></span></a>
+        <div class="mega">
+          <div class="mega-grid">
+            <div class="mega-section">
+              <span class="eyebrow">Certification</span>
+              <a class="mega-link" href="certification.html">How it works</a>
+              <a class="mega-link" href="certification.html#recognised">Recognised Practitioner</a>
+              <a class="mega-link" href="certification.html#receive">What you receive</a>
+              <a class="mega-link" href="certification.html#renewal">Renewal</a>
+            </div>
+            <div class="mega-feature">
+              <span class="eyebrow" style="color: var(--accent-deep)">Begin</span>
+              <div class="feat-title">Earn your credential</div>
+              <div class="feat-desc">Accomplished, Leading and Master Teacher — assessed independently against the published rubric.</div>
+              <a href="certification.html" class="feat-link">Start your certification <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <a class="nav-link" href="schools.html">For Schools <span class="caret"></span></a>
+        <div class="mega">
+          <div class="mega-grid">
+            <div class="mega-section">
+              <span class="eyebrow">Institutional</span>
+              <a class="mega-link" href="schools.html#packages">Packages</a>
+              <a class="mega-link" href="schools.html#accreditation">School accreditation</a>
+              <a class="mega-link" href="schools.html#analytics">Institutional analytics</a>
+            </div>
+            <div class="mega-section">
+              <span class="eyebrow">Partners</span>
+              <a class="mega-link" href="schools.html#licensing">Framework licensing</a>
+              <a class="mega-link" href="schools.html#enquire">Make an enquiry</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <a class="nav-link" href="research.html">Research</a>
+      </div>
+
+      <div class="nav-item">
+        <a class="nav-link" href="about.html">About <span class="caret"></span></a>
+        <div class="mega">
+          <div class="mega-grid">
+            <div class="mega-section">
+              <span class="eyebrow">The Institute</span>
+              <a class="mega-link" href="about.html">About TQI</a>
+              <a class="mega-link" href="about.html#evidence">Evidence base</a>
+              <a class="mega-link" href="about.html#governance">Governance</a>
+              <a class="mega-link" href="about.html#contact">Contact</a>
+            </div>
+            <div class="mega-section">
+              <span class="eyebrow">Reference</span>
+              <a class="mega-link" href="research.html">Research briefs</a>
+              <a class="mega-link" href="legal.html#privacy">Privacy &amp; terms</a>
+              <a class="mega-link" href="legal.html#glossary">Glossary</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <a href="#" class="btn btn-accent">Take the free PSA <span class="arrow">→</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- ─────────────────────── PAGE HERO ─────────────────────── -->
+<header class="phero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Learning</span>
+    </nav>
+    <div class="phero-grid">
+      <div>
+        <span class="eyebrow">The learning library</span>
+        <h1>A module for <em>every descriptor.</em></h1>
+        <p class="phero-sub">Every one of the framework's 440 descriptors has a free Micro module. Above it, 43 Core modules treat each substandard in full, and Deep modules open extended inquiry for the Leading and Master Teacher stages. All of it is anchored to the descriptor index — so what you learn is always a named, coded statement of practice.</p>
+        <div class="hero-langs" aria-label="Languages">
+          <span class="pill">EN · English</span>
+          <span class="pill">RU · Русский</span>
+          <span class="pill">KK · Қазақша</span>
+        </div>
+      </div>
+      <div class="phero-meta">
+        <div class="row"><span class="n">440</span><span class="l">Micro modules — free</span></div>
+        <div class="row"><span class="n">43</span><span class="l">Core modules</span></div>
+        <div class="row"><span class="n">15–20</span><span class="l">Deep modules</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ─────────────────────── TIERS ─────────────────────── -->
+<section class="block" id="tiers">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Three depths, one framework</span>
+      <h2 class="sec-title">From a ten-minute read to extended inquiry</h2>
+      <p class="sec-sub">Each tier addresses the same standards at a different depth. A Micro module develops one descriptor; a Core module develops a whole substandard, stage by stage; a Deep module develops a standard or a theme that runs across several. The codes below show how each tier is addressed in the index.</p>
+    </div>
+
+    <div class="sample-banner">
+      <span class="ic">Sample content</span>
+      <span>Module structures below are illustrated with substandard <b>10.3 — AI for professional learning &amp; growth</b>. All module titles and stage wording on the live site are rendered from the Descriptor Index at build time, byte-identical to the published index.</span>
+    </div>
+
+    <!-- Micro -->
+    <article class="tierblock">
+      <div class="tb-head">
+        <h3 class="serif">Micro</h3>
+        <span class="tier-access access-open">Free</span>
+        <span class="tb-grain">440 modules · one per descriptor · 10–15 min</span>
+      </div>
+      <div class="tb-body">
+        <div class="tb-desc">
+          <p>A short, focused treatment of one descriptor: what the practice is, what it looks like at all five career stages, one Kazakhstan classroom exemplar, and a clear next step. Every descriptor in the framework has one — free, forever.</p>
+          <p>Each module has three zones, and the five-stage strip in the middle is addressable — a link can land you directly on your stage within the module.</p>
+          <p class="ex">e.g. module 10.3.4 · your stage at anchor 10.3.4#10.3.4.2</p>
+          <a href="library.html#micro" class="tier-browse">Browse all 440 Micro modules <span class="arrow">→</span></a>
+        </div>
+        <div class="anat" aria-label="Anatomy of a Micro module">
+          <p class="anat-label">Anatomy of a Micro module — <em>10.3.4</em></p>
+          <div class="zone">
+            <p class="zn">Zone 1 · Framing</p>
+            <p class="zt">What this practice is</p>
+            <p class="zd">The descriptor in plain language: AI as a thinking partner in lesson &amp; unit design — and why it matters in a Kazakhstan classroom.</p>
+          </div>
+          <div class="zone">
+            <p class="zn">Zone 2 · Five-stage progression</p>
+            <p class="zt">The same practice across a career</p>
+            <div class="prog-strip" role="list" aria-label="Five stage cells">
+              <div class="prog-cell" role="listitem"><span class="code">10.3.4.1</span><span class="st">Provisional</span></div>
+              <div class="prog-cell focus" role="listitem"><span class="code">10.3.4.2</span><span class="st">Proficient</span></div>
+              <div class="prog-cell" role="listitem"><span class="code">10.3.4.3</span><span class="st">Accomplished</span></div>
+              <div class="prog-cell" role="listitem"><span class="code">10.3.4.4</span><span class="st">Leading</span></div>
+              <div class="prog-cell" role="listitem"><span class="code">10.3.4.5</span><span class="st">Master</span></div>
+            </div>
+          </div>
+          <div class="zone">
+            <p class="zn">Zone 3 · Your stage focus</p>
+            <p class="zt">Exemplar · reflection · next step</p>
+            <p class="zd">One worked Kazakhstan exemplar at your stage, a short reflection prompt, and a pointer to the Core module that takes the whole substandard further.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Core -->
+    <article class="tierblock">
+      <div class="tb-head">
+        <h3 class="serif">Core</h3>
+        <span class="tier-access access-prem">Premium</span>
+        <span class="tb-grain">43 modules · one per substandard · 60–90 min</span>
+      </div>
+      <div class="tb-body">
+        <div class="tb-desc">
+          <p>The full treatment of one substandard as a coherent area of practice: the research base behind it, what actually changes between career stages, multiple Kazakhstan exemplars, and an extended reflection task.</p>
+          <p>A Core module is organised stage by stage. Each stage section is an addressable anchor, so your learning path — or a Micro module's next-step pointer — can send you to exactly the section you need.</p>
+          <p class="ex">anchor pattern X.X.CORE.ST · e.g. 10.3.CORE.2</p>
+          <a href="library.html#core" class="tier-browse">Browse all 43 Core modules <span class="arrow">→</span></a>
+        </div>
+        <div class="anat" aria-label="Anatomy of a Core module">
+          <p class="anat-label">Stage-by-stage sections — <em>10.3.CORE</em></p>
+          <div class="core-sec"><span class="anchor">10.3.CORE.1</span><span class="cl">Provisional</span><span class="cd">establishing the practice</span></div>
+          <div class="core-sec"><span class="anchor">10.3.CORE.2</span><span class="cl">Proficient</span><span class="cd">consolidated, independent practice</span></div>
+          <div class="core-sec"><span class="anchor">10.3.CORE.3</span><span class="cl">Accomplished</span><span class="cd">highly effective, adaptive practice</span></div>
+          <div class="core-sec"><span class="anchor">10.3.CORE.4</span><span class="cl">Leading</span><span class="cd">developing the practice of others</span></div>
+          <div class="core-sec"><span class="anchor">10.3.CORE.5</span><span class="cl">Master</span><span class="cd">shaping practice across the profession</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Deep -->
+    <article class="tierblock">
+      <div class="tb-head">
+        <h3 class="serif">Deep</h3>
+        <span class="tier-access access-prem">Premium</span>
+        <span class="tb-grain">15–20 modules · 3–5 hours</span>
+      </div>
+      <div class="tb-body">
+        <div class="tb-desc">
+          <p>Self-directed inquiry for teachers at the Leading and Master Teacher stages. Deep modules work at two scales: whole standards, and themes that cut across several standards at once.</p>
+          <p>They are designed for teachers who develop others — the reading, the inquiry tasks, and the evidence they generate feed directly into Leading and Master Teacher portfolios.</p>
+          <p class="ex">e.g. 10.DEEP.LD · Leading &amp; Master Teacher stages</p>
+          <a href="library.html#deep" class="tier-browse">Browse the Deep library <span class="arrow">→</span></a>
+        </div>
+        <div class="anat" aria-label="Deep module scales">
+          <p class="anat-label">Two scales of inquiry</p>
+          <div class="deep-themes">
+            <div class="deep-th"><span class="anchor">10.DEEP.LD</span><span class="dl">Effective use of technology in teaching</span><span class="dk">Standard-level</span></div>
+            <div class="deep-th"><span class="anchor">DEEP</span><span class="dl">Assessment and Learning</span><span class="dk">Cross-standard</span></div>
+            <div class="deep-th"><span class="anchor">DEEP</span><span class="dl">Teacher as Researcher</span><span class="dk">Cross-standard</span></div>
+            <div class="deep-th"><span class="anchor">DEEP</span><span class="dl">Curriculum Leadership</span><span class="dk">Cross-standard</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ─────────────────────── SUPPORTING MATERIALS ─────────────────────── -->
+<section class="block alt" id="materials">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Around the modules</span>
+      <h2 class="sec-title">Four families of supporting materials</h2>
+      <p class="sec-sub">Modules carry the learning; these materials carry it into practice. Every item is registered against the descriptor index under its own code format — which is what lets a learning path name exactly what you need.</p>
+    </div>
+    <div class="fam-grid">
+      <div class="fam">
+        <h3>Stage Transition Guides</h3>
+        <p>What actually changes between two adjacent career stages within a substandard — and how to plan the move, evidence by evidence.</p>
+        <span class="chip">TRANS.X.ST-ST</span>
+      </div>
+      <div class="fam">
+        <h3>Kazakhstan Context Explainers</h3>
+        <p>The national policy and school context behind the standards — built only on verified instruments, cited precisely.</p>
+        <span class="chip">KZ.XXX</span>
+      </div>
+      <div class="fam">
+        <h3>Evidence Portfolio Templates</h3>
+        <p>Structured templates for assembling certification evidence against a substandard at a stage — the bridge from learning to certification.</p>
+        <span class="chip">PORT.X.X.ST</span>
+      </div>
+      <div class="fam">
+        <h3>Classroom Tools</h3>
+        <p>A descriptor turned into a procedure you can use tomorrow — observation guides, planning protocols, feedback routines.</p>
+        <span class="chip">TOOL.X.X.XX</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────── PRINCIPLES ─────────────────────── -->
+<section class="block dark" id="principles">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How learning works at TQI</span>
+      <h2 class="sec-title">Offered, not prescribed</h2>
+      <p class="sec-sub">TQI is a standards body, not a course provider. The library exists so that every statement in the standards has a way to be developed — what you take from it, and in what order, is professional judgement: yours.</p>
+    </div>
+    <div class="prin-grid">
+      <div class="prin">
+        <p class="pk">Principle 1</p>
+        <h3 class="serif">Anchored to descriptors</h3>
+        <p>Every module and material is registered against the descriptor index. Nothing in the library is loose — each item names the exact coded practice it develops.</p>
+      </div>
+      <div class="prin">
+        <p class="pk">Principle 2</p>
+        <h3 class="serif">Contextualised for Kazakhstan</h3>
+        <p>Exemplars come from Kazakhstan classrooms, and policy context is built on verified national instruments — the 2024–2029 AI Concept, the September 2025 national AI-in-education standards, and the 12 May 2026 presidential decree.</p>
+      </div>
+      <div class="prin">
+        <p class="pk">Principle 3</p>
+        <h3 class="serif">Structured around practice</h3>
+        <p>Modules begin and end in the classroom: a practice framed, an exemplar shown, a next step named. Reading serves doing — not the other way around.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────── PERSONALISED PATH ─────────────────────── -->
+<section class="block" id="path">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Your personalised path</span>
+      <h2 class="sec-title">From flagged codes to named materials</h2>
+      <p class="sec-sub">Because every material is registered against the index, your learning path is not a generic recommendation — it is a list of named items, each carrying the code of the practice it develops, in a sequence built from your own assessment results.</p>
+    </div>
+    <div class="path-grid">
+      <div class="path-steps">
+        <div class="pstep">
+          <div class="circ">1</div>
+          <div>
+            <h3>Assess</h3>
+            <p>Take the free PSA, then rate your practice against the descriptors at your stage in the self-assessment.</p>
+          </div>
+        </div>
+        <div class="pstep">
+          <div class="circ">2</div>
+          <div>
+            <h3>Flag</h3>
+            <p>Your results flag specific descriptor codes — the exact statements of practice where development would move you furthest.</p>
+          </div>
+        </div>
+        <div class="pstep gold">
+          <div class="circ">3</div>
+          <div>
+            <h3>Follow</h3>
+            <p>The platform sequences the flagged codes into a path of named materials — Micro first, Core sections at your stage, then the tools and templates that turn learning into evidence.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="sample-banner" style="margin-bottom:16px">
+          <span class="ic">Illustrative</span>
+          <span>Example path only. On the live platform, material titles are rendered from the Descriptor Index at build time.</span>
+        </div>
+        <div class="path-card" aria-label="Example learning path">
+          <p class="pc-head">Personalised learning path · example</p>
+          <p class="pc-title serif">Proficient stage · Stage 2</p>
+          <p class="pc-flag">flagged: 10.3.4 · 10.3.7 · 10.3.9</p>
+          <div class="path-item">
+            <span class="kind kind-micro">Micro</span>
+            <span class="pt">AI as a thinking partner in lesson &amp; unit design<small>at your stage anchor</small></span>
+            <code>10.3.4#10.3.4.2</code>
+          </div>
+          <div class="path-item">
+            <span class="kind kind-micro">Micro</span>
+            <span class="pt">Micro module 10.3.7<small>title from the index</small></span>
+            <code>10.3.7#10.3.7.2</code>
+          </div>
+          <div class="path-item">
+            <span class="kind kind-micro">Micro</span>
+            <span class="pt">Micro module 10.3.9<small>title from the index</small></span>
+            <code>10.3.9#10.3.9.2</code>
+          </div>
+          <div class="path-item">
+            <span class="kind kind-core">Core</span>
+            <span class="pt">AI for professional learning &amp; growth<small>Proficient section</small></span>
+            <code>10.3.CORE.2</code>
+          </div>
+          <div class="path-item">
+            <span class="kind kind-tool">Tool</span>
+            <span class="pt">Classroom tool for 10.3.4<small>practice protocol</small></span>
+            <code>TOOL.10.3.4</code>
+          </div>
+          <div class="path-item">
+            <span class="kind kind-port">Portfolio</span>
+            <span class="pt">Evidence portfolio template<small>substandard 10.3 at Stage 2</small></span>
+            <code>PORT.10.3.2</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────── CTA ─────────────────────── -->
+<section class="block dark cta-band" id="start">
+  <div class="wrap">
+    <h2 class="serif">Start with the assessment, <em>not the catalogue.</em></h2>
+    <p>The free PSA maps your practice across the framework's substandards in about 30 minutes — and gives your learning path its starting point.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn btn-accent">Take the free PSA <span class="arrow">→</span></a>
+      <a href="index.html" class="btn btn-ghost">Read the standards first</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────── FOOTER ─────────────────────── -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-mark">T</div>
+          <div class="logo-text">
+            <div class="logo-name">Teacher Quality Institute</div>
+            <div class="logo-sub">Central Asia</div>
+          </div>
+        </a>
+        <p>The independent professional standards body for the teaching profession in Central Asia — defining, assessing, and certifying teaching excellence.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Standards</h4>
+        <a href="index.html">All 10 standards</a>
+        <a href="#">The descriptor index</a>
+        <a href="#">Career stages</a>
+        <a href="#">Download framework</a>
+        <a href="#">Architecture</a>
+      </div>
+      <div class="foot-col">
+        <h4>For teachers</h4>
+        <a href="#">Free PSA diagnostic</a>
+        <a href="learning.html">Learning library</a>
+        <a href="#">Certification</a>
+        <a href="#">Recognised Practitioner</a>
+        <a href="#">Certified Network</a>
+      </div>
+      <div class="foot-col">
+        <h4>Institute</h4>
+        <a href="#">About TQI</a>
+        <a href="#">Governance</a>
+        <a href="#">Research briefs</a>
+        <a href="#">For institutions</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Teacher Quality Institute · Almaty, Kazakhstan</span>
+      <div class="foot-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Glossary</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─────────────────────── TWEAKS PANEL ─────────────────────── -->
+<div id="tweaks">
+  <div class="tw-head">
+    <h4>Tweaks</h4>
+    <button class="tw-close" id="tw-close" aria-label="Close">×</button>
+  </div>
+  <div class="tw-section">
+    <div class="tw-label">Accent</div>
+    <div class="tw-swatches" id="tw-accent">
+      <div class="tw-swatch on" data-v="terracotta" title="Terracotta"></div>
+      <div class="tw-swatch" data-v="olive" title="Olive"></div>
+      <div class="tw-swatch" data-v="slate" title="Slate blue"></div>
+    </div>
+  </div>
+  <div class="tw-section">
+    <div class="tw-label">Display type</div>
+    <div class="tw-toggle-row" id="tw-serif">
+      <button class="tw-toggle on" data-v="on">Serif</button>
+      <button class="tw-toggle" data-v="off">Sans</button>
+    </div>
+  </div>
+  <div class="tw-section">
+    <div class="tw-label">Mode</div>
+    <div class="tw-toggle-row" id="tw-mode">
+      <button class="tw-toggle on" data-v="light">Light</button>
+      <button class="tw-toggle" data-v="dark">Dark</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accent": "terracotta",
+  "serif": "on",
+  "mode": "light"
+}/*EDITMODE-END*/;
+
+const body = document.body;
+function applyTweaks(t) {
+  body.dataset.accent = t.accent;
+  body.dataset.serif  = t.serif;
+  body.dataset.mode   = t.mode;
+  document.querySelectorAll('#tw-accent .tw-swatch').forEach(s => s.classList.toggle('on', s.dataset.v === t.accent));
+  document.querySelectorAll('#tw-serif .tw-toggle').forEach(s => s.classList.toggle('on', s.dataset.v === t.serif));
+  document.querySelectorAll('#tw-mode  .tw-toggle').forEach(s => s.classList.toggle('on', s.dataset.v === t.mode));
+}
+let tweaks = { ...TWEAK_DEFAULTS };
+applyTweaks(tweaks);
+
+function setTweak(k, v) {
+  tweaks[k] = v;
+  applyTweaks(tweaks);
+  try { window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { [k]: v } }, '*'); } catch(e) {}
+}
+document.querySelectorAll('#tw-accent .tw-swatch').forEach(s => s.onclick = () => setTweak('accent', s.dataset.v));
+document.querySelectorAll('#tw-serif  .tw-toggle').forEach(s => s.onclick = () => setTweak('serif',  s.dataset.v));
+document.querySelectorAll('#tw-mode   .tw-toggle').forEach(s => s.onclick = () => setTweak('mode',   s.dataset.v));
+
+window.addEventListener('message', (e) => {
+  const t = e.data && e.data.type;
+  if (t === '__activate_edit_mode')   document.getElementById('tweaks').classList.add('open');
+  if (t === '__deactivate_edit_mode') document.getElementById('tweaks').classList.remove('open');
+});
+window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+document.getElementById('tw-close').onclick = () => {
+  document.getElementById('tweaks').classList.remove('open');
+  window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+};
+
+// language toggle (visual)
+document.querySelectorAll('#lang button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#lang button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+});
+</script>
+
+<script>
+(function(){
+  let openItem = null;
+  document.querySelectorAll('.nav-item').forEach(item => {
+    const mega = item.querySelector('.mega');
+    const link = item.querySelector('.nav-link');
+    if (!mega || !link) return;
+    link.addEventListener('click', (e) => {
+      if (window.matchMedia('(hover: none)').matches) {
+        e.preventDefault();
+        if (openItem === item) { item.classList.remove('open'); openItem = null; }
+        else { if (openItem) openItem.classList.remove('open'); item.classList.add('open'); openItem = item; }
+      }
+    });
+  });
+})();
+</script>
+<script src="homepage-i18n.js"></script>
+<script src="site-i18n.js"></script>
+<script src="correction-widget.js"></script>
+</body>
+</html>

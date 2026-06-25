@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TQI Module Reader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F5F0E8; --cream-deep:#EDE5D7; --paper:#FBF8F2;
+    --ink:#1A1815; --ink-soft:#3A352D; --muted:#6B6359; --muted-2:#8A8175;
+    --rule:#DDD3C0; --rule-soft:#E8DFCC;
+    --accent:oklch(62% 0.13 40); --accent-deep:oklch(54% 0.14 38); --accent-soft:oklch(92% 0.04 50);
+    --serif:"Source Serif 4",Georgia,serif; --sans:"Geist",-apple-system,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+
+  header{background:var(--paper);border-bottom:1px solid var(--rule-soft);position:sticky;top:0;z-index:10;}
+  .hbar{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px;}
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo-mark{width:30px;height:30px;border-radius:7px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-family:var(--serif);font-size:17px;}
+  .logo-text{font-family:var(--serif);font-size:15px;line-height:1.1;}
+  .logo-text small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+  .back{margin-left:auto;font-size:13px;font-weight:500;color:var(--accent-deep);display:inline-flex;gap:6px;align-items:center;}
+  .back:hover{text-decoration:underline;}
+
+  .hero{background:var(--paper);border-bottom:1px solid var(--rule-soft);padding:34px 0 30px;}
+  .crumb{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;display:flex;gap:8px;flex-wrap:wrap;}
+  .crumb a:hover{color:var(--accent-deep);}
+  .kind{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:12px;}
+  .doc-title{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-0.02em;text-wrap:balance;}
+  .meta-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
+  .chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-soft);background:var(--cream);border:1px solid var(--rule-soft);border-radius:999px;padding:5px 11px;}
+  .chip b{color:var(--accent-deep);font-weight:500;}
+  .links-line{margin-top:14px;font-size:12.5px;color:var(--muted);font-family:var(--mono);line-height:1.7;}
+
+  .doc{padding:40px 0 70px;}
+  .doc h2{font-family:var(--serif);font-weight:400;font-size:25px;letter-spacing:-0.02em;line-height:1.15;margin:38px 0 6px;color:var(--ink);}
+  .doc h2:first-child{margin-top:0;}
+  .doc h3{font-family:var(--sans);font-weight:600;font-size:15.5px;letter-spacing:.01em;margin:26px 0 4px;color:var(--accent-ink);}
+  .doc p{font-family:var(--serif);font-size:17px;line-height:1.66;color:var(--ink-soft);margin:12px 0;text-wrap:pretty;}
+  .doc p.lead{font-size:18.5px;color:var(--ink);}
+  .doc .divider{height:1px;background:var(--rule-soft);margin:34px 0;border:0;}
+  .doc strong,.doc b{color:var(--ink);font-weight:600;}
+
+  .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 0;}
+  .langnote{margin:28px 0 0;background:var(--accent-soft);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:10px;padding:13px 16px;font-size:13px;color:var(--muted);}
+  .langnote b{color:var(--accent-deep);}
+  .notfound{padding:80px 0;text-align:center;color:var(--muted);}
+  .foot{border-top:1px solid var(--rule-soft);padding:22px 0 60px;font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <a class="logo" href="standards.html">
+      <div class="logo-mark">T</div>
+      <div class="logo-text">Teacher Quality Institute<small>Module reader</small></div>
+    </a>
+    <a class="back" href="library.html">← All modules</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <nav class="crumb"><a href="index.html">Home</a><span>›</span><a href="library.html">Library</a><span>›</span><span id="cr-code">Module</span></nav>
+    <div class="kind" id="m-kind">Module</div>
+    <h1 class="doc-title" id="m-title">…</h1>
+    <div class="meta-chips" id="m-chips"></div>
+    <div class="links-line" id="m-links"></div>
+  </div>
+</section>
+
+<main class="wrap doc" id="doc"></main>
+
+<div class="wrap"><div class="foot" id="foot"></div></div>
+
+<script src="framework-data.js"></script>
+<script src="materials-10.3.js"></script>
+<script>
+(function(){
+  const M = window.TQI_MATERIALS || {};
+  const code = new URLSearchParams(location.search).get('code') || '10.3.4.2';
+  const paras = M[code];
+  const doc = document.getElementById('doc');
+  if(!paras){ doc.innerHTML = '<div class="notfound">Module <b>'+code+'</b> is not available yet. <a href="library.html" style="color:var(--accent-deep)">Back to the library →</a></div>'; document.getElementById('m-title').textContent='Not found'; return; }
+
+  const esc = s => (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const KIND = { 'Micro Module Reading':'Micro module · free', 'Core Module Reading':'Core module · premium', 'Deep Module':'Deep module · premium', 'Evidence Portfolio Template':'Portfolio template' };
+
+  // first paragraph = document kind; second (long, "Module code:") = meta line
+  const kindText = paras[0] && (paras[0].s==='Heading1') ? paras[0].t : 'Module';
+  document.getElementById('m-kind').textContent = KIND[kindText] || kindText;
+  document.getElementById('cr-code').textContent = code;
+
+  // parse meta line if present
+  let metaLine = '', bodyStart = 1;
+  if(paras[1] && /Module code:|Code:|Title:/.test(paras[1].t)){ metaLine = paras[1].t; bodyStart = 2; }
+  let title = code;
+  const tM = metaLine.match(/Title:\s*(.+?)(?:\s+Stage:|\s+Standard:|\s+Estimated|\s+Substandard:|$)/);
+  if(tM) title = tM[1].trim();
+  else { const h = paras.find(p=>p.s==='Heading2'); title = (h?h.t:kindText); }
+  document.getElementById('m-title').textContent = title;
+  document.title = 'TQI · ' + title;
+
+  // meta chips from the meta line
+  const chips = document.getElementById('m-chips');
+  const grab = (re) => { const m = metaLine.match(re); return m ? m[1].trim() : null; };
+  const fields = [
+    ['Code', grab(/Module code:\s*([^\s]+)/) || (code)],
+    ['Stage', grab(/Stage:\s*(.+?)(?:\s+Standard:|\s+Substandard:|\s+Estimated|$)/)],
+    ['Substandard', grab(/Substandard:\s*(.+?)(?:\s+Estimated|\s+Links|$)/)],
+    ['Time', grab(/Estimated time:\s*(.+?)(?:\s+Links to:|$)/)],
+  ];
+  chips.innerHTML = fields.filter(f=>f[1]).map(f=>`<span class="chip"><b>${esc(f[0])}</b> ${esc(f[1])}</span>`).join('');
+  const linksM = metaLine.match(/Links to:\s*(.+)$/);
+  document.getElementById('m-links').textContent = linksM ? ('Links: ' + linksM[1].trim()) : '';
+
+  // render body
+  let html = '';
+  for(let i=bodyStart;i<paras.length;i++){
+    const {s,t} = paras[i];
+    if(s==='Heading1' || s==='Heading2') html += `<h2>${esc(t)}</h2>`;
+    else if(s==='Heading3') html += `<h3>${esc(t)}</h3>`;
+    else html += `<p>${esc(t)}</p>`;
+  }
+  doc.innerHTML = html;
+
+  document.getElementById('foot').textContent = 'Teacher Quality Institute · Standard 10 · Substandard 10.3 · ' + code;
+})();
+</script>
+</body>
+</html>

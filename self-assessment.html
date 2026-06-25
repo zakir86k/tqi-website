@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TQI Self-Assessment — Substandard 10.3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F5F0E8; --cream-deep:#EDE5D7; --paper:#FBF8F2;
+    --ink:#1A1815; --ink-soft:#3A352D; --muted:#6B6359; --muted-2:#8A8175;
+    --rule:#DDD3C0; --rule-soft:#E8DFCC;
+    --accent:oklch(62% 0.13 40); --accent-deep:oklch(54% 0.14 38); --accent-soft:oklch(92% 0.04 50);
+    --ok:oklch(55% 0.11 150); --ok-soft:oklch(94% 0.04 150); --warn:oklch(70% 0.12 70);
+    --serif:"Source Serif 4",Georgia,serif; --sans:"Geist",-apple-system,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  .wrap{max-width:780px;margin:0 auto;padding:0 24px;}
+  header{background:var(--paper);border-bottom:1px solid var(--rule-soft);position:sticky;top:0;z-index:10;}
+  .hbar{max-width:1100px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:14px;}
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo-mark{width:30px;height:30px;border-radius:7px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-family:var(--serif);font-size:17px;}
+  .logo-text{font-family:var(--serif);font-size:15px;line-height:1.1;}
+  .logo-text small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+  .hbar .back{margin-left:auto;font-size:13px;font-weight:500;color:var(--accent-deep);}
+  .prog{height:4px;background:var(--cream-deep);}
+  .prog > div{height:100%;background:var(--accent);width:0;transition:width .25s;}
+
+  .hero{background:var(--paper);border-bottom:1px solid var(--rule-soft);padding:34px 0 28px;}
+  .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep);}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-0.02em;margin:14px 0 0;}
+  .lead{font-family:var(--serif);font-size:17px;color:var(--ink-soft);margin-top:14px;max-width:62ch;}
+  .note{margin-top:18px;background:var(--accent-soft);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:10px;padding:12px 15px;font-size:12.5px;color:var(--muted);}
+  .note b{color:var(--accent-deep);}
+
+  main{padding:34px 0 60px;}
+  .dgroup{margin-bottom:30px;}
+  .dgroup-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:6px;}
+  .dgroup-head .dc{font-family:var(--mono);font-size:12px;color:var(--accent-deep);font-weight:500;}
+  .dgroup-head .dt{font-family:var(--serif);font-size:17px;letter-spacing:-0.01em;}
+  .item{padding:16px 0;border-bottom:1px solid var(--rule-soft);}
+  .item .stem{font-size:15.5px;color:var(--ink);margin-bottom:11px;}
+  .item .stem .tag{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);margin-left:6px;}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+  @media(max-width:560px){.opts{grid-template-columns:1fr;}}
+  .opt{display:flex;align-items:center;gap:9px;border:1px solid var(--rule-soft);background:var(--paper);border-radius:9px;padding:9px 12px;cursor:pointer;font-size:13px;color:var(--ink-soft);transition:all .12s;}
+  .opt:hover{border-color:var(--accent);}
+  .opt input{accent-color:var(--accent-deep);flex:none;}
+  .opt.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);}
+
+  .actions{display:flex;gap:12px;align-items:center;margin-top:28px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:14px;font-weight:500;padding:12px 24px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--cream);cursor:pointer;}
+  .btn:hover{background:var(--accent-deep);border-color:var(--accent-deep);}
+  .btn-ghost{background:none;color:var(--ink);}
+  .btn-ghost:hover{background:var(--cream-deep);color:var(--ink);}
+  .count{font-family:var(--mono);font-size:12px;color:var(--muted);}
+
+  /* report */
+  #report{display:none;scroll-margin-top:70px;}
+  .rep-head{background:var(--ink);color:var(--cream);border-radius:18px;padding:28px 30px;margin-bottom:24px;}
+  .rep-head .eyebrow{color:oklch(80% 0.09 55);}
+  .rep-head h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:10px 0 6px;color:var(--cream);}
+  .rep-head .ov{font-size:14.5px;color:rgba(245,240,232,.8);line-height:1.6;}
+  .rep-head .ovband{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:12px;border:1px solid rgba(245,240,232,.3);border-radius:999px;padding:5px 13px;}
+  .prow{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center;margin-bottom:8px;}
+  .prow .pc{font-family:var(--mono);font-size:12px;color:var(--muted);font-style:italic;}
+  .ptrack{background:var(--cream-deep);border:1px solid var(--rule-soft);border-radius:7px;height:22px;overflow:hidden;position:relative;}
+  .pfill{height:100%;border-radius:6px 0 0 6px;}
+  .pfill.below{background:var(--accent);} .pfill.proficient{background:var(--ink-soft);} .pfill.above{background:var(--ok);}
+  .pmeta{display:flex;align-items:baseline;gap:8px;margin:18px 0 4px;}
+  .pmeta .dc{font-family:var(--mono);font-size:12px;color:var(--accent-deep);} .pmeta .dt{font-size:13.5px;color:var(--ink-soft);}
+  .pband{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-left:auto;padding:3px 9px;border-radius:999px;}
+  .pband.below{background:var(--accent-soft);color:var(--accent-deep);} .pband.proficient{background:var(--cream-deep);color:var(--ink-soft);} .pband.above{background:var(--ok-soft);color:var(--ok);}
+  .flagnote{font-family:var(--mono);font-size:10.5px;color:var(--warn);margin-top:3px;}
+  .nextbox{margin-top:24px;background:var(--paper);border:1px solid var(--rule-soft);border-left:3px solid var(--accent);border-radius:12px;padding:18px 20px;}
+  .nextbox h3{font-family:var(--serif);font-weight:400;font-size:18px;margin-bottom:10px;}
+  .nextbox a{color:var(--accent-deep);font-weight:500;}
+  .nextbox li{font-size:14px;color:var(--ink-soft);margin:7px 0;line-height:1.5;}
+  .disc{font-size:11.5px;color:var(--muted);margin-top:20px;line-height:1.6;}
+  .foot{border-top:1px solid var(--rule-soft);padding:22px 0 60px;font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <a class="logo" href="index.html"><div class="logo-mark">T</div><div class="logo-text">Teacher Quality Institute<small>Self-assessment</small></div></a>
+    <a class="back" href="assessment.html">About the PSA →</a>
+  </div>
+  <div class="prog"><div id="progfill"></div></div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Diagnostic · Substandard 10.3</span>
+    <h1 id="h1">AI for professional learning and growth</h1>
+    <p class="lead">Rate how embedded each practice is in your everyday work. There are no right answers — this maps your practice across the ten 10.3 descriptors against the <b id="stage">Proficient</b> stage, and points you to the modules that develop it.</p>
+    <div class="note"><b>Pilot · Standard 10.3.</b> Scoring follows the published TQI Option C key (boundary/anchor, gated formula, bands). Item wording is a working draft pending the official item set.</div>
+  </div>
+</section>
+
+<main class="wrap">
+  <form id="form"></form>
+  <div class="actions">
+    <button type="button" class="btn" id="submit">See my profile <span>→</span></button>
+    <button type="button" class="btn-ghost btn" id="reset">Clear answers</button>
+    <span class="count" id="count">0 / 0 answered</span>
+  </div>
+
+  <section id="report">
+    <div class="rep-head">
+      <span class="eyebrow">Your profile · 10.3</span>
+      <h2>AI for professional learning and growth</h2>
+      <div class="ov" id="ov"></div>
+      <div class="ovband" id="ovband"></div>
+    </div>
+    <div id="bars"></div>
+    <div class="nextbox" id="nextbox"></div>
+    <p class="disc" id="disc"></p>
+  </section>
+</main>
+
+<div class="wrap"><div class="foot" id="foot">Teacher Quality Institute · Option C Diagnostic · Substandard 10.3</div></div>
+
+<script src="psa-10.3.js"></script>
+<script>
+(function(){
+  const D = window.TQI_PSA_103;
+  const LS = 'tqi_psa_10.3';
+  const form = document.getElementById('form');
+  const answers = JSON.parse(localStorage.getItem(LS) || '{}');
+
+  document.getElementById('h1').textContent = D.substandard_title;
+  document.getElementById('stage').textContent = D.target_stage_label;
+
+  // group items by descriptor in order
+  const order = Object.keys(D.descriptors);
+  const byCode = {}; D.items.forEach(it => (byCode[it.code] = byCode[it.code] || []).push(it));
+  const esc = s => (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+  let html = '';
+  order.forEach(code => {
+    html += `<div class="dgroup"><div class="dgroup-head"><span class="dc">${code}</span><span class="dt">${esc(D.descriptors[code])}</span></div>`;
+    (byCode[code]||[]).forEach(it => {
+      html += `<div class="item" data-item="${it.id}"><div class="stem">${esc(it.stem)}<span class="tag">${it.type}</span></div><div class="opts">`;
+      D.scale.forEach(s => {
+        const sel = answers[it.id] === s.value ? ' sel' : '';
+        const chk = answers[it.id] === s.value ? ' checked' : '';
+        html += `<label class="opt${sel}"><input type="radio" name="${it.id}" value="${s.value}"${chk}><span>${esc(s.label)}</span></label>`;
+      });
+      html += `</div></div>`;
+    });
+    html += `</div>`;
+  });
+  form.innerHTML = html;
+
+  function updateCount(){
+    const n = Object.keys(answers).length, total = D.items.length;
+    document.getElementById('count').textContent = n + ' / ' + total + ' answered';
+    document.getElementById('progfill').style.width = (n/total*100) + '%';
+  }
+  updateCount();
+
+  form.addEventListener('change', e => {
+    if(e.target.name){
+      answers[e.target.name] = +e.target.value;
+      localStorage.setItem(LS, JSON.stringify(answers));
+      const item = e.target.closest('.item');
+      item.querySelectorAll('.opt').forEach(o => o.classList.toggle('sel', o.querySelector('input').checked));
+      updateCount();
+    }
+  });
+
+  document.getElementById('reset').addEventListener('click', () => {
+    if(!confirm('Clear all answers?')) return;
+    for(const k in answers) delete answers[k];
+    localStorage.removeItem(LS);
+    form.querySelectorAll('input').forEach(i => i.checked = false);
+    form.querySelectorAll('.opt').forEach(o => o.classList.remove('sel'));
+    updateCount();
+    document.getElementById('report').style.display = 'none';
+  });
+
+  const mean = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : 0;
+  const clamp = (v,lo,hi) => Math.max(lo, Math.min(hi, v));
+
+  function score(){
+    const res = {};
+    order.forEach(code => {
+      const B = [], A = [];
+      (byCode[code]||[]).forEach(it => {
+        const v = answers[it.id]; if(!v) return;
+        const E = 5 - v;                       // embeddedness, higher = more embedded
+        (it.type === 'Boundary' ? B : A).push(E);
+      });
+      const Bbar = mean(B), Abar = mean(A);
+      const g = clamp(Bbar - 1, 0, 1);
+      const S = Bbar + g * (Abar - 2);
+      const band = S < 2.5 ? 'below' : S < 3.5 ? 'proficient' : 'above';
+      const flags = [];
+      if(A.length && Abar >= 3.5 && B.some(e => e <= 2)) flags.push('F1');         // ceiling without floor
+      if(A.length && B.length && (Abar - Bbar) > 1.5) flags.push('F3');            // anchor/boundary inversion
+      const conf = flags.length >= 2 ? 'Low' : flags.length === 1 ? 'Medium' : 'High';
+      res[code] = { Bbar, Abar, g, S, band, flags, conf, answered: B.length + A.length };
+    });
+    const allV = D.items.map(it => answers[it.id]).filter(Boolean);
+    const f2 = allV.length === D.items.length && (allV.every(v=>v===1) || allV.every(v=>v===4));
+    return { res, f2 };
+  }
+
+  const BANDLBL = { below:'Developing', proficient:'Proficient', above:'Above Proficient' };
+
+  document.getElementById('submit').addEventListener('click', () => {
+    const n = Object.keys(answers).length;
+    if(n < D.items.length){
+      if(!confirm('You have answered ' + n + ' of ' + D.items.length + '. Unanswered items are skipped — see a partial profile anyway?')) return;
+    }
+    const { res, f2 } = score();
+    const scored = order.filter(c => res[c].answered > 0);
+    const overallS = mean(scored.map(c => res[c].S));
+    const overallBand = overallS < 2.5 ? 'below' : overallS < 3.5 ? 'proficient' : 'above';
+    const lows = scored.filter(c => res[c].conf === 'Low').length;
+    const overallConf = f2 ? 'Low' : lows >= 2 ? 'Low' : lows === 1 ? 'Medium' : 'High';
+
+    document.getElementById('ov').innerHTML = 'Your practice across substandard 10.3 reads at <b>' + BANDLBL[overallBand] +
+      '</b> overall (mean ' + overallS.toFixed(2) + ' / 4.00). This is a profile, not a grade — each bar points to a specific descriptor.';
+    document.getElementById('ovband').textContent = 'Confidence: ' + overallConf + (f2 ? ' · uniform-response flag (F2)' : '');
+
+    let bars = '';
+    order.forEach(code => {
+      const r = res[code];
+      if(!r.answered){ bars += `<div class="pmeta"><span class="dc">${code}</span><span class="dt">${esc(D.descriptors[code])}</span><span class="pband">not answered</span></div>`; return; }
+      const pct = clamp(r.S/4*100, 4, 100);
+      bars += `<div class="pmeta"><span class="dc">${code}</span><span class="dt">${esc(D.descriptors[code])}</span><span class="pband ${r.band}">${BANDLBL[r.band]}</span></div>`;
+      bars += `<div class="prow"><span class="pc">${r.S.toFixed(2)}</span><div class="ptrack"><div class="pfill ${r.band}" style="width:${pct}%"></div></div></div>`;
+      if(r.flags.length) bars += `<div class="flagnote">⚑ ${r.flags.join(', ')} — review (anchor/boundary pattern). Confidence: ${r.conf}.</div>`;
+    });
+    document.getElementById('bars').innerHTML = bars;
+
+    // next steps: developing descriptors first
+    const dev = scored.filter(c => res[c].band === 'below').sort((a,b)=>res[a].S-res[b].S);
+    const box = document.getElementById('nextbox');
+    if(dev.length){
+      let li = '';
+      dev.forEach(code => {
+        const reader = D.readers[code];
+        const link = reader ? `<a href="module.html?code=${encodeURIComponent(reader)}">Open the Micro module →</a>`
+                            : `<a href="library.html">Find its Micro module →</a>`;
+        li += `<li><b>${code}</b> ${esc(D.descriptors[code])} — ${link}</li>`;
+      });
+      box.innerHTML = `<h3>Where to grow next</h3><ul>${li}</ul>`;
+    } else {
+      box.innerHTML = `<h3>Strong across 10.3</h3><p style="font-size:14px;color:var(--ink-soft)">No descriptor reads below the Proficient bar. ` +
+        (overallBand==='above' ? 'Several reach Accomplished-level practice — consider the Option A self-assessment to deepen, or the Core module (10.3.CORE.2).' : 'Consider the Core module (10.3.CORE.2) to consolidate the whole substandard.') +
+        ` <a href="module.html?code=10.3.CORE.2">Open the Core module →</a></p>`;
+    }
+
+    document.getElementById('disc').innerHTML = 'Scored with the TQI Option C key: embeddedness E = 5 − response; descriptor score S = B̄ + g·(Ā − 2), g = clamp(B̄ − 1, 0, 1). ' +
+      'Bands: &lt; 2.5 Developing · 2.5–3.5 Proficient · ≥ 3.5 Above. A diagnostic for development — it carries no stakes and is stored only in this browser.';
+
+    document.getElementById('report').style.display = 'block';
+    document.getElementById('report').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+})();
+</script>
+</body>
+</html>

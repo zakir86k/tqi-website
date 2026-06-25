@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Portfolio — TQI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body data-mode="light">
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <div class="topbar" id="topbar"></div>
+    <div id="view"></div>
+  </div>
+</div>
+
+<!-- Add-evidence drawer -->
+<div class="drawer-scrim" id="drawer-scrim"></div>
+<aside class="drawer" id="drawer"></aside>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Tweaks panel (vanilla, host protocol) -->
+<div id="tweaks">
+  <div class="tw-head"><h4>Tweaks</h4><button class="tw-close" id="tw-close" aria-label="Close">×</button></div>
+  <div class="tw-section">
+    <div class="tw-label">Appearance</div>
+    <div class="tw-seg" id="tw-mode">
+      <button data-tw="mode" data-v="light" class="on">Light</button>
+      <button data-tw="mode" data-v="dark">Dark</button>
+    </div>
+  </div>
+  <div class="tw-section">
+    <div class="tw-label">Target designation</div>
+    <div class="tw-seg" id="tw-target">
+      <button data-tw="target" data-v="accomplished" class="on">Accompl.</button>
+      <button data-tw="target" data-v="leading">Leading</button>
+      <button data-tw="target" data-v="master">Master</button>
+    </div>
+  </div>
+  <div class="tw-section">
+    <div class="tw-label">Completeness state</div>
+    <div class="tw-seg" id="tw-complete">
+      <button data-tw="completeness" data-v="empty">Empty</button>
+      <button data-tw="completeness" data-v="progress" class="on">In&nbsp;progress</button>
+      <button data-tw="completeness" data-v="ready">Ready</button>
+    </div>
+  </div>
+</div>
+
+<script src="framework-data.js"></script>
+<script src="portfolio-data.js"></script>
+<script src="portfolio.js"></script>
+</body>
+</html>
