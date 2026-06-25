@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module library — Teacher Quality Institute</title>
+<meta name="description" content="Browse all 440 Micro modules, 43 Core modules, and the Deep inquiry library — every module anchored to the TQI descriptor index.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:#F5F0E8; --cream-deep:#EDE5D7; --paper:#FBF8F2;
+    --ink:#1A1815; --ink-soft:#3A352D; --muted:#6B6359; --muted-2:#8A8175;
+    --rule:#DDD3C0; --rule-soft:#E8DFCC;
+    --accent:oklch(62% 0.13 40); --accent-deep:oklch(54% 0.14 38);
+    --accent-soft:oklch(92% 0.04 50); --accent-ink:oklch(28% 0.06 40);
+    --good:oklch(52% 0.10 150); --good-soft:oklch(94% 0.04 150);
+    --serif:"Source Serif 4","Source Serif Pro",Georgia,serif;
+    --sans:"Geist",-apple-system,BlinkMacSystemFont,"Inter",sans-serif;
+    --mono:"Geist Mono",ui-monospace,"SF Mono",monospace;
+    --maxw:1240px; --gutter:32px;
+  }
+  [data-accent="olive"] { --accent:oklch(55% 0.10 120); --accent-deep:oklch(46% 0.10 120); --accent-soft:oklch(94% 0.03 120); --accent-ink:oklch(25% 0.05 120); }
+  [data-accent="slate"] { --accent:oklch(50% 0.10 245); --accent-deep:oklch(42% 0.10 245); --accent-soft:oklch(94% 0.025 240); --accent-ink:oklch(24% 0.05 245); }
+  [data-mode="dark"] { --cream:#1B1714; --cream-deep:#0F0D0B; --paper:#211C18; --ink:#F0E8DA; --ink-soft:#D6CEC1; --muted:#9A9080; --muted-2:#6F6759; --rule:#3A3329; --rule-soft:#2C2620; --accent-soft:#2A201A; --good-soft:#1C2419; }
+
+  *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+  html { -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; scroll-behavior:smooth; }
+  body { font-family:var(--sans); color:var(--ink); background:var(--cream); font-size:16px; line-height:1.55; letter-spacing:-0.005em; }
+  body[data-serif="off"] .serif, body[data-serif="off"] h1, body[data-serif="off"] h2, body[data-serif="off"] h3 { font-family:var(--sans); letter-spacing:-0.025em; }
+
+  .wrap { max-width:var(--maxw); margin:0 auto; padding:0 var(--gutter); }
+  .serif { font-family:var(--serif); font-weight:400; letter-spacing:-0.015em; }
+  .eyebrow { font-family:var(--mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); font-weight:500; }
+  a { color:inherit; text-decoration:none; }
+
+  .btn { display:inline-flex; align-items:center; gap:8px; font-family:var(--sans); font-size:14px; font-weight:500; padding:12px 22px; border-radius:999px; border:1px solid var(--ink); background:var(--ink); color:var(--cream); cursor:pointer; transition:all .18s ease; }
+  .btn:hover { background:var(--accent-deep); border-color:var(--accent-deep); color:white; }
+  .btn-accent { background:var(--accent); border-color:var(--accent); color:white; }
+  .btn-accent:hover { background:var(--accent-deep); border-color:var(--accent-deep); }
+  .arrow { font-family:var(--sans); font-weight:300; transition:transform .2s ease; }
+  a:hover .arrow, .btn:hover .arrow { transform:translateX(3px); }
+
+  /* util + header */
+  .util { background:var(--cream-deep); border-bottom:1px solid var(--rule-soft); font-size:13px; }
+  .util-inner { display:flex; align-items:center; justify-content:space-between; height:40px; }
+  .util-links { display:flex; gap:24px; }
+  .util-links a { color:var(--ink-soft); transition:color .15s; }
+  .util-links a:hover { color:var(--accent-deep); }
+  .util-right { display:flex; align-items:center; gap:16px; color:var(--muted); }
+  .lang { display:inline-flex; gap:2px; padding:3px; background:var(--paper); border-radius:999px; border:1px solid var(--rule-soft); }
+  .lang button { border:0; background:transparent; font-family:var(--sans); font-size:11px; font-weight:500; padding:4px 10px; border-radius:999px; cursor:pointer; color:var(--muted); letter-spacing:0.05em; }
+  .lang button.on { background:var(--ink); color:var(--cream); }
+
+  header.site { position:sticky; top:0; z-index:50; background:var(--cream); border-bottom:1px solid var(--rule-soft); }
+  .nav { display:flex; align-items:center; justify-content:space-between; height:84px; }
+  .logo { display:flex; align-items:center; gap:14px; }
+  .logo-mark { width:44px; height:44px; border-radius:10px; background:var(--ink); color:var(--cream); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-weight:600; font-size:18px; letter-spacing:-0.02em; }
+  .logo-name { font-family:var(--serif); font-size:17px; font-weight:500; letter-spacing:-0.01em; }
+  .logo-sub { font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:0.14em; color:var(--muted); margin-top:2px; }
+  .nav-main { display:flex; align-items:center; gap:2px; }
+  .nav-link { display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:500; padding:10px 14px; border-radius:8px; color:var(--ink-soft); cursor:pointer; transition:all .15s; }
+  .nav-link:hover { background:var(--paper); color:var(--ink); }
+  .nav-link.active { background:var(--paper); color:var(--ink); }
+  .nav-link.active::after { content:''; width:5px; height:5px; border-radius:999px; background:var(--accent); margin-left:2px; }
+  .nav-right { display:flex; align-items:center; gap:8px; }
+  .icon-btn { width:40px; height:40px; border-radius:999px; border:1px solid var(--rule); background:var(--paper); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all .15s; }
+  .icon-btn:hover { background:var(--ink); color:var(--cream); border-color:var(--ink); }
+  .icon-btn svg { width:16px; height:16px; }
+
+  /* page hero */
+  .phero { background:var(--paper); border-bottom:1px solid var(--rule-soft); padding:36px 0 0; }
+  .crumb { font-family:var(--mono); font-size:11px; letter-spacing:0.06em; color:var(--muted); margin-bottom:36px; display:flex; gap:9px; align-items:center; flex-wrap:wrap; text-transform:uppercase; }
+  .crumb a:hover { color:var(--accent-deep); }
+  .crumb .sep { color:var(--rule); }
+  .crumb [aria-current="page"] { color:var(--accent-deep); }
+  .phero .eyebrow { display:block; margin-bottom:20px; }
+  .phero h1 { font-family:var(--serif); font-weight:400; font-size:clamp(44px,5.5vw,68px); line-height:0.98; letter-spacing:-0.035em; text-wrap:balance; }
+  .phero h1 em { font-style:italic; color:var(--accent-deep); }
+  .phero-sub { font-family:var(--serif); font-size:19px; line-height:1.5; color:var(--ink-soft); margin-top:22px; max-width:60ch; text-wrap:pretty; }
+
+  /* tier tabs */
+  .tier-tabs { display:flex; gap:4px; margin-top:44px; }
+  .tier-tab { display:flex; flex-direction:column; gap:6px; padding:18px 26px 16px; border:1px solid var(--rule-soft); border-bottom:none; border-radius:14px 14px 0 0; background:transparent; cursor:pointer; transition:all .15s; min-width:160px; text-align:left; position:relative; top:1px; }
+  .tier-tab:hover { background:var(--cream); }
+  .tier-tab.on { background:var(--cream); border-color:var(--rule-soft); }
+  .tier-tab.on::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--accent); }
+  .tier-tab .tt-name { font-family:var(--serif); font-size:24px; letter-spacing:-0.02em; display:flex; align-items:center; gap:10px; }
+  .tier-tab .tt-count { font-family:var(--mono); font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; }
+  .tier-tab.on .tt-count { color:var(--accent-deep); }
+  .tt-pill { font-family:var(--mono); font-size:8.5px; letter-spacing:0.1em; text-transform:uppercase; padding:3px 8px; border-radius:999px; font-weight:500; }
+  .pill-free { background:var(--good-soft); color:var(--good); border:1px solid color-mix(in oklch, var(--good) 30%, transparent); }
+  .pill-prem { background:var(--accent-soft); color:var(--accent-deep); border:1px solid var(--rule); }
+
+  /* toolbar */
+  .toolbar { position:sticky; top:84px; z-index:30; background:var(--cream); border-bottom:1px solid var(--rule-soft); }
+  .toolbar-in { display:flex; align-items:center; gap:16px; padding:18px 0; flex-wrap:wrap; }
+  .search-box { flex:1; min-width:240px; display:flex; align-items:center; gap:10px; background:var(--paper); border:1px solid var(--rule); border-radius:999px; padding:10px 18px; transition:border-color .15s; }
+  .search-box:focus-within { border-color:var(--accent); }
+  .search-box svg { width:16px; height:16px; color:var(--muted); flex-shrink:0; }
+  .search-box input { flex:1; border:0; background:transparent; outline:0; font-family:var(--sans); font-size:14px; color:var(--ink); }
+  .seg { display:flex; gap:2px; background:var(--paper); border:1px solid var(--rule); border-radius:999px; padding:3px; }
+  .seg button { border:0; background:transparent; font-family:var(--sans); font-size:12px; font-weight:500; padding:7px 13px; border-radius:999px; cursor:pointer; color:var(--muted); transition:all .15s; white-space:nowrap; }
+  .seg button.on { background:var(--ink); color:var(--cream); }
+  .seg-label { font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-right:2px; }
+  .result-count { font-family:var(--mono); font-size:12px; color:var(--muted); white-space:nowrap; }
+
+  /* layout */
+  .lib { display:grid; grid-template-columns:236px 1fr; gap:48px; padding:48px 0 0; align-items:start; }
+  .rail { position:sticky; top:168px; }
+  .rail .eyebrow { display:block; margin-bottom:14px; }
+  .rail-item { display:flex; align-items:center; gap:10px; width:100%; text-align:left; border:0; background:transparent; cursor:pointer; padding:9px 12px; border-radius:9px; transition:all .12s; color:var(--ink-soft); }
+  .rail-item:hover { background:var(--paper); }
+  .rail-item.on { background:var(--accent-soft); color:var(--accent-ink); }
+  .rail-num { font-family:var(--mono); font-size:11px; color:var(--muted); width:22px; flex-shrink:0; }
+  .rail-item.on .rail-num { color:var(--accent-deep); }
+  .rail-name { font-size:13.5px; font-weight:500; line-height:1.3; flex:1; }
+  .rail-count { font-family:var(--mono); font-size:10.5px; color:var(--muted); }
+
+  /* results */
+  .panel { display:none; }
+  .panel.on { display:block; }
+  .std-group { margin-bottom:48px; scroll-margin-top:180px; }
+  .std-group-head { display:flex; align-items:baseline; gap:14px; padding-bottom:14px; margin-bottom:24px; border-bottom:1px solid var(--rule); }
+  .std-group-head .sg-n { font-family:var(--mono); font-size:13px; color:var(--accent-deep); }
+  .std-group-head h2 { font-family:var(--serif); font-weight:400; font-size:28px; letter-spacing:-0.025em; line-height:1.1; }
+  .std-group-head .sg-dom { font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); margin-left:auto; white-space:nowrap; }
+
+  .sub-group { margin-bottom:30px; }
+  .sub-head { display:flex; align-items:baseline; gap:12px; margin-bottom:14px; }
+  .sub-head .sh-code { font-family:var(--mono); font-size:12px; color:var(--accent-deep); }
+  .sub-head .sh-title { font-family:var(--serif); font-size:18px; font-weight:500; letter-spacing:-0.01em; }
+  .sub-head .sh-count { font-family:var(--mono); font-size:11px; color:var(--muted); margin-left:auto; white-space:nowrap; }
+
+  .mod-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(216px,1fr)); gap:12px; }
+  .mod { background:var(--paper); border:1px solid var(--rule-soft); border-radius:13px; padding:16px 18px; cursor:pointer; transition:all .18s; display:flex; flex-direction:column; gap:12px; }
+  .mod:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .mod-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .mod-code { font-family:var(--mono); font-size:12.5px; color:var(--accent-deep); font-weight:500; }
+  .mod-min { font-family:var(--mono); font-size:10px; color:var(--muted); }
+  .mod-title { font-family:var(--serif); font-size:15.5px; font-weight:500; line-height:1.25; letter-spacing:-0.01em; text-wrap:balance; }
+  .mod-stages { display:flex; gap:5px; align-items:center; }
+  .stage-dot { width:100%; height:5px; border-radius:999px; background:var(--rule); flex:1; transition:background .15s; }
+  .stage-dot.focus { background:var(--accent); }
+  .mod-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:2px; }
+  .mod-foot .anchor-now { font-family:var(--mono); font-size:10px; color:var(--muted); }
+  .mod-foot .anchor-now b { color:var(--accent-deep); font-weight:500; }
+
+  /* core cards */
+  .core-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(340px,1fr)); gap:16px; }
+  .core-card { background:var(--paper); border:1px solid var(--rule-soft); border-radius:16px; padding:24px; cursor:pointer; transition:all .18s; }
+  .core-card:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .core-card .cc-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .core-card .cc-code { font-family:var(--mono); font-size:12px; color:var(--accent-deep); }
+  .core-card h3 { font-family:var(--serif); font-weight:400; font-size:21px; line-height:1.18; letter-spacing:-0.02em; margin-bottom:6px; text-wrap:balance; }
+  .core-card .cc-std { font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:16px; }
+  .core-card .cc-stages { display:flex; gap:6px; }
+  .core-card .cc-stage { flex:1; text-align:center; font-family:var(--mono); font-size:9px; color:var(--muted); padding:7px 2px; background:var(--cream); border:1px solid var(--rule-soft); border-radius:7px; }
+  .core-card .cc-foot { display:flex; align-items:center; justify-content:space-between; margin-top:16px; padding-top:14px; border-top:1px solid var(--rule-soft); }
+  .core-card .cc-min { font-family:var(--mono); font-size:11px; color:var(--muted); }
+
+  /* deep cards */
+  .deep-note { display:flex; align-items:flex-start; gap:14px; background:var(--accent-soft); border:1px solid var(--rule-soft); border-radius:12px; padding:14px 18px; font-size:13.5px; color:var(--ink-soft); margin-bottom:28px; line-height:1.5; }
+  .deep-note .ic { font-family:var(--mono); font-weight:500; font-size:9.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-deep); border:1px solid var(--accent); border-radius:999px; padding:4px 10px; white-space:nowrap; margin-top:1px; }
+  .deep-sub { font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); margin:8px 0 16px; }
+  .deep-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:16px; }
+  .deep-card { background:var(--paper); border:1px solid var(--rule-soft); border-radius:16px; padding:24px; cursor:pointer; transition:all .18s; display:flex; flex-direction:column; }
+  .deep-card:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .deep-card .dc-scope { display:inline-flex; align-self:flex-start; font-family:var(--mono); font-size:9px; letter-spacing:0.08em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:14px; font-weight:500; }
+  .scope-std { background:var(--accent-soft); color:var(--accent-deep); border:1px solid var(--rule); }
+  .scope-cross { background:oklch(94% 0.03 280); color:oklch(46% 0.12 300); border:1px solid oklch(88% 0.04 290); }
+  [data-mode="dark"] .scope-cross { background:oklch(30% 0.05 300); color:oklch(82% 0.08 300); border-color:oklch(40% 0.05 300); }
+  .deep-card .dc-code { font-family:var(--mono); font-size:11px; color:var(--accent-deep); margin-bottom:8px; }
+  .deep-card h3 { font-family:var(--serif); font-weight:400; font-size:22px; line-height:1.18; letter-spacing:-0.02em; margin-bottom:10px; text-wrap:balance; }
+  .deep-card p { font-size:13.5px; color:var(--muted); line-height:1.55; flex:1; }
+  .deep-card .dc-foot { display:flex; align-items:center; justify-content:space-between; margin-top:18px; padding-top:14px; border-top:1px solid var(--rule-soft); font-family:var(--mono); font-size:11px; color:var(--muted); }
+
+  .empty { text-align:center; padding:80px 0; color:var(--muted); font-family:var(--serif); font-size:20px; display:none; }
+
+  /* footer */
+  footer { background:var(--cream-deep); padding:80px 0 24px; margin-top:96px; }
+  .foot-top { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:48px; margin-bottom:64px; }
+  .foot-brand .logo { margin-bottom:20px; }
+  .foot-brand p { font-size:14px; color:var(--muted); max-width:320px; line-height:1.6; }
+  .foot-col h4 { font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--muted); margin-bottom:18px; }
+  .foot-col a { display:block; font-size:14px; color:var(--ink-soft); margin-bottom:10px; transition:color .12s; }
+  .foot-col a:hover { color:var(--accent-deep); }
+  .foot-bottom { border-top:1px solid var(--rule); padding-top:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; font-size:12px; color:var(--muted); font-family:var(--mono); }
+  .foot-bottom-links { display:flex; gap:24px; flex-wrap:wrap; }
+  .foot-bottom-links a:hover { color:var(--ink); }
+
+  /* tweaks */
+  #tweaks { position:fixed; bottom:24px; right:24px; background:var(--paper); border:1px solid var(--rule); border-radius:16px; box-shadow:0 20px 40px -10px rgba(26,24,21,0.18); padding:18px; width:280px; font-family:var(--sans); font-size:13px; z-index:1000; display:none; }
+  #tweaks.open { display:block; }
+  #tweaks .tw-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  #tweaks h4 { font-family:var(--serif); font-size:17px; font-weight:500; }
+  #tweaks .tw-close { background:none; border:0; cursor:pointer; color:var(--muted); font-size:18px; line-height:1; padding:4px; }
+  #tweaks .tw-section { margin-bottom:16px; }
+  #tweaks .tw-label { font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); margin-bottom:8px; }
+  .tw-swatches { display:flex; gap:8px; }
+  .tw-swatch { width:32px; height:32px; border-radius:999px; cursor:pointer; border:2px solid transparent; transition:all .15s; }
+  .tw-swatch.on { border-color:var(--ink); }
+  .tw-swatch[data-v="terracotta"] { background:oklch(62% 0.13 40); }
+  .tw-swatch[data-v="olive"] { background:oklch(55% 0.10 120); }
+  .tw-swatch[data-v="slate"] { background:oklch(50% 0.10 245); }
+  .tw-toggle-row { display:flex; gap:6px; }
+  .tw-toggle { flex:1; padding:8px 12px; text-align:center; border:1px solid var(--rule); border-radius:999px; background:transparent; cursor:pointer; font-family:var(--sans); font-size:12px; color:var(--ink-soft); transition:all .15s; }
+  .tw-toggle.on { background:var(--ink); border-color:var(--ink); color:var(--cream); }
+
+  @media (max-width:1080px) {
+    .lib { grid-template-columns:1fr; gap:28px; }
+    .rail { position:static; display:grid; grid-template-columns:repeat(auto-fill, minmax(180px,1fr)); gap:4px; }
+    .rail .eyebrow { grid-column:1/-1; }
+    .toolbar { position:static; }
+    .foot-top { grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:760px) {
+    :root { --gutter:20px; }
+    .nav-main { display:none; }
+    .util-links { display:none; }
+    .tier-tabs { overflow-x:auto; }
+    .tier-tab { min-width:140px; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; } }
+</style>
+</head>
+<template id="__bundler_thumbnail" data-bg-color="#F5F0E8">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#F5F0E8"/>
+    <rect x="360" y="250" width="300" height="300" rx="64" fill="#1A1815"/>
+    <text x="510" y="470" font-family="Georgia, serif" font-size="200" font-weight="600" fill="#F5F0E8" text-anchor="middle">T</text>
+    <circle cx="760" cy="400" r="46" fill="#C0623C"/>
+  </svg>
+</template>
+
+<body data-accent="terracotta" data-serif="on" data-mode="light">
+
+<div class="util">
+  <div class="wrap util-inner">
+    <div class="util-links">
+      <a href="#">Tools &amp; resources</a>
+      <a href="#">Research &amp; evidence</a>
+      <a href="#">Workforce Data</a>
+      <a href="#">About TQI</a>
+      <a href="#">News &amp; media</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="util-right">
+      <div class="lang" id="lang">
+        <button class="on" data-lang="en">EN</button>
+        <button data-lang="ru">RU</button>
+        <button data-lang="kz">KZ</button>
+      </div>
+      <a href="#" style="font-weight:500;color:var(--ink-soft)">Join</a>
+      <span style="color:var(--rule)">·</span>
+      <a href="#" style="font-weight:500;color:var(--ink-soft)">Login</a>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">T</div>
+      <div class="logo-text">
+        <div class="logo-name">Teacher Quality Institute</div>
+        <div class="logo-sub">Central Asia · Институт качества</div>
+      </div>
+    </a>
+    <nav class="nav-main">
+      <a href="index.html" class="nav-link">Teacher Standards</a>
+      <a href="index.html" class="nav-link">Assessment</a>
+      <a href="learning.html" class="nav-link active">Learning</a>
+      <a href="index.html" class="nav-link">Certification</a>
+      <a href="index.html" class="nav-link">For institutions</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Search" onclick="document.getElementById('q').focus()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <a href="#" class="btn btn-accent">Take the free PSA <span class="arrow">→</span></a>
+    </div>
+  </div>
+</header>
+
+<header class="phero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span class="sep">/</span><a href="learning.html">Learning</a><span class="sep">/</span><span aria-current="page">Module library</span>
+    </nav>
+    <span class="eyebrow">The module library</span>
+    <h1>Browse <em>every</em> module.</h1>
+    <p class="phero-sub">All 498 modules across the three tiers, anchored to the descriptor index. Filter by standard and career stage, or search by code — every Micro module is free, forever.</p>
+
+    <div class="tier-tabs" id="tierTabs">
+      <button class="tier-tab on" data-tier="micro">
+        <span class="tt-name serif">Micro <span class="tt-pill pill-free">Free</span></span>
+        <span class="tt-count">440 modules · per descriptor</span>
+      </button>
+      <button class="tier-tab" data-tier="core">
+        <span class="tt-name serif">Core <span class="tt-pill pill-prem">Premium</span></span>
+        <span class="tt-count">43 modules · per substandard</span>
+      </button>
+      <button class="tier-tab" data-tier="deep">
+        <span class="tt-name serif">Deep <span class="tt-pill pill-prem">Premium</span></span>
+        <span class="tt-count">15 modules · inquiry</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap toolbar-in">
+    <label class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="text" placeholder="Search by code or title — e.g. 10.3 or “feedback”" autocomplete="off">
+    </label>
+    <div class="seg" id="stageSeg">
+      <span class="seg-label">Stage</span>
+      <button class="on" data-stage="-1">All</button>
+      <button data-stage="0">Provisional</button>
+      <button data-stage="1">Proficient</button>
+      <button data-stage="2">Accomplished</button>
+      <button data-stage="3">Leading</button>
+      <button data-stage="4">Master</button>
+    </div>
+    <span class="result-count" id="resultCount"></span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="lib">
+    <aside class="rail">
+      <span class="eyebrow">Standard</span>
+      <div id="rail"></div>
+    </aside>
+    <main>
+      <div class="panel on" id="panel-micro"></div>
+      <div class="panel" id="panel-core"></div>
+      <div class="panel" id="panel-deep"></div>
+      <div class="empty" id="empty">No modules match your search.</div>
+    </main>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-mark">T</div>
+          <div class="logo-text">
+            <div class="logo-name">Teacher Quality Institute</div>
+            <div class="logo-sub">Central Asia</div>
+          </div>
+        </a>
+        <p>The independent professional standards body for the teaching profession in Central Asia — defining, assessing, and certifying teaching excellence.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Standards</h4>
+        <a href="index.html">All 10 standards</a>
+        <a href="#">The descriptor index</a>
+        <a href="#">Career stages</a>
+        <a href="#">Download framework</a>
+      </div>
+      <div class="foot-col">
+        <h4>For teachers</h4>
+        <a href="#">Free PSA diagnostic</a>
+        <a href="learning.html">Learning library</a>
+        <a href="library.html">Module library</a>
+        <a href="#">Certification</a>
+      </div>
+      <div class="foot-col">
+        <h4>Institute</h4>
+        <a href="#">About TQI</a>
+        <a href="#">Governance</a>
+        <a href="#">Research briefs</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Teacher Quality Institute · Almaty, Kazakhstan</span>
+      <div class="foot-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Glossary</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="tweaks">
+  <div class="tw-head">
+    <h4>Tweaks</h4>
+    <button class="tw-close" id="tw-close" aria-label="Close">×</button>
+  </div>
+  <div class="tw-section">
+    <div class="tw-label">Accent</div>
+    <div class="tw-swatches" id="tw-accent">
+      <div class="tw-swatch on" data-v="terracotta" title="Terracotta"></div>
+      <div class="tw-swatch" data-v="olive" title="Olive"></div>
+      <div class="tw-swatch" data-v="slate" title="Slate blue"></div>
+    </div>
+  </div>
+  <div class="tw-section">
+    <div class="tw-label">Display type</div>
+    <div class="tw-toggle-row" id="tw-serif">
+      <button class="tw-toggle on" data-v="on">Serif</button>
+      <button class="tw-toggle" data-v="off">Sans</button>
+    </div>
+  </div>
+  <div class="tw-section">
+    <div class="tw-label">Mode</div>
+    <div class="tw-toggle-row" id="tw-mode">
+      <button class="tw-toggle on" data-v="light">Light</button>
+      <button class="tw-toggle" data-v="dark">Dark</button>
+    </div>
+  </div>
+</div>
+
+<script src="framework-data.js"></script>
+<script>
+// ─────────────────────── FRAMEWORK DATA ───────────────────────
+const STAGES = ["Provisional","Proficient","Accomplished","Leading","Master"];
+const FW = window.TQI_FRAMEWORK;
+function shortLabel(t){ const w=(t||'').split(/\s+/); let o=''; for(const x of w){ if((o+' '+x).trim().length>24) break; o=(o+' '+x).trim(); } return o||t; }
+const STD = (FW ? FW.standards : []).map(s => {
+  const dom = (FW.domains.find(d=>d.id===s.domain)||{}).title || '';
+  const en = o => (o && o.en) || '';
+  return { n:s.n, dom, title:en(s.title), short:shortLabel(en(s.title)||('Standard '+s.n)),
+           subs:s.subs.map(sub=>[sub.code, en(sub.title)]), _subs:s.subs };
+});
+let flatSubs = [];
+STD.forEach(s => s._subs.forEach(sub => flatSubs.push({
+  std:s, code:sub.code, title:(sub.title&&sub.title.en)||'',
+  count:sub.descriptors.length,
+  descriptors:sub.descriptors.map(d=>({ code:d.code, title:(d.title&&d.title.en)||'' }))
+})));
+STD.forEach(s => s.total = s._subs.reduce((a,sub)=>a+sub.descriptors.length,0));
+
+// Deep modules (authored)
+const DEEP = [
+  { code:"3.DEEP", scope:"std", std:3, title:"Designing for deep learning", desc:"How expert teachers sequence challenge, practice and transfer across a unit — and lead colleagues to do the same." },
+  { code:"4.DEEP", scope:"std", std:4, title:"Cultures of high challenge and high care", desc:"Building classroom environments where every student is known, safe and stretched — at scale across a school." },
+  { code:"5.DEEP", scope:"std", std:5, title:"Assessment that advances learning", desc:"Moving an assessment culture from measuring learning to driving it, with moderation and feedback at its centre." },
+  { code:"8.DEEP", scope:"std", std:8, title:"Wellbeing as a condition for learning", desc:"The evidence linking belonging, regulation and achievement — and a school's role in protecting it." },
+  { code:"9.DEEP", scope:"std", std:9, title:"Developing the practice of others", desc:"Mentoring, coaching and instructional leadership as a disciplined, evidence-generating practice." },
+  { code:"10.DEEP.LD", scope:"std", std:10, title:"Effective use of technology in teaching", desc:"A critical, ethical framework for AI and digital tools across a school — for Leading and Master Teachers." },
+  { code:"DEEP.AL", scope:"cross", std:null, title:"Assessment and Learning", desc:"A cross-standard inquiry into the relationship between assessment design and what students actually learn." },
+  { code:"DEEP.TR", scope:"cross", std:null, title:"Teacher as Researcher", desc:"Running disciplined classroom inquiry — from question to evidence to a change in practice others can adopt." },
+  { code:"DEEP.CL", scope:"cross", std:null, title:"Curriculum Leadership", desc:"Leading the design, sequencing and review of curriculum across a department or school." },
+  { code:"DEEP.DF", scope:"cross", std:null, title:"Differentiation across the full range", desc:"Planning for the genuine spread of need in a Kazakhstan classroom without lowering expectations." },
+  { code:"DEEP.LG", scope:"cross", std:null, title:"Language across the curriculum", desc:"Teaching subject content through Kazakh, Russian and English under the trilingual policy." },
+  { code:"DEEP.EI", scope:"cross", std:null, title:"Evidence-informed practice", desc:"Reading, weighing and applying education research in the specific context of your own classroom." },
+  { code:"DEEP.PLC", scope:"cross", std:null, title:"Leading professional learning communities", desc:"Building and sustaining the collaborative structures that make a staff improve together." },
+  { code:"DEEP.IN", scope:"cross", std:null, title:"Inclusive education", desc:"From policy to daily practice: designing learning that includes students with disability and additional needs." },
+  { code:"DEEP.CS", scope:"cross", std:null, title:"Cognitive science for teachers", desc:"What memory, attention and load research mean for the decisions you make in a lesson." },
+];
+
+// ─────────────────────── STATE ───────────────────────
+let activeTier = "micro";
+let activeStd = "all";
+let focusStage = -1;
+let query = "";
+
+// ─────────────────────── RENDER: rail ───────────────────────
+function railCount(s) {
+  if (activeTier === "micro") return s.total;
+  if (activeTier === "core") return s.subs.length;
+  return DEEP.filter(d => d.std === s.n).length;
+}
+function buildRail() {
+  const rail = document.getElementById("rail");
+  let html = `<button class="rail-item ${activeStd==='all'?'on':''}" data-std="all"><span class="rail-num">∑</span><span class="rail-name">All standards</span></button>`;
+  STD.forEach(s => {
+    html += `<button class="rail-item ${activeStd==s.n?'on':''}" data-std="${s.n}"><span class="rail-num">${String(s.n).padStart(2,'0')}</span><span class="rail-name">${s.short}</span><span class="rail-count">${railCount(s)}</span></button>`;
+  });
+  rail.innerHTML = html;
+  rail.querySelectorAll(".rail-item").forEach(b => b.onclick = () => { activeStd = b.dataset.std === "all" ? "all" : +b.dataset.std; buildRail(); filter(); });
+}
+
+// ─────────────────────── RENDER: panels ───────────────────────
+function stageDots(focusIdx) {
+  let h = '<div class="mod-stages">';
+  for (let i=0;i<5;i++) h += `<span class="stage-dot ${i===focusIdx?'focus':''}" data-stage="${i}"></span>`;
+  return h + '</div>';
+}
+function buildMicro() {
+  const p = document.getElementById("panel-micro");
+  let html = "";
+  STD.forEach(s => {
+    html += `<section class="std-group" data-std="${s.n}" id="std-${s.n}">
+      <div class="std-group-head"><span class="sg-n">Standard ${s.n}</span><h2 class="serif">${s.title}</h2><span class="sg-dom">${s.dom}</span></div>`;
+    s.subs.forEach(ss => {
+      const f = flatSubs.find(x => x.code === ss[0]);
+      html += `<div class="sub-group" data-sub="${ss[0]}">
+        <div class="sub-head"><span class="sh-code">${ss[0]}</span><span class="sh-title serif">${ss[1]}</span><span class="sh-count">${f.count} descriptors</span></div>
+        <div class="mod-grid">`;
+      f.descriptors.forEach(d => {
+        const code = d.code;
+        html += `<article class="mod" data-code="${code}" data-title="${(d.title+' '+ss[1]).toLowerCase()}" data-std="${s.n}">
+          <div class="mod-top"><span class="mod-code">${code}</span><span class="mod-min">10–15 min</span></div>
+          <div class="mod-title">${d.title}</div>
+          ${stageDots(focusStage)}
+          <div class="mod-foot"><span class="anchor-now"></span><span class="mod-min" style="color:var(--good)">Free</span></div>
+        </article>`;
+      });
+      html += `</div></div>`;
+    });
+    html += `</section>`;
+  });
+  p.innerHTML = html;
+}
+function buildCore() {
+  const p = document.getElementById("panel-core");
+  let html = `<div class="core-grid">`;
+  flatSubs.forEach(ss => {
+    html += `<article class="core-card" data-code="${ss.code}" data-title="${ss.title.toLowerCase()}" data-std="${ss.std.n}">
+      <div class="cc-top"><span class="cc-code">${ss.code}.CORE</span><span class="tt-pill pill-prem">Premium</span></div>
+      <h3 class="serif">${ss.title}</h3>
+      <div class="cc-std">Standard ${ss.std.n} · ${ss.std.short}</div>
+      <div class="cc-stages">${STAGES.map((st,i)=>`<span class="cc-stage">${st.slice(0,4)}</span>`).join("")}</div>
+      <div class="cc-foot"><span class="cc-min">60–90 min · stage by stage</span><span class="arrow" style="color:var(--accent-deep)">→</span></div>
+    </article>`;
+  });
+  p.innerHTML = html + `</div>`;
+}
+function buildDeep() {
+  const p = document.getElementById("panel-deep");
+  const stdLevel = DEEP.filter(d => d.scope === "std");
+  const cross = DEEP.filter(d => d.scope === "cross");
+  const card = d => `<article class="deep-card" data-code="${d.code}" data-title="${d.title.toLowerCase()}" data-std="${d.std ?? 'x'}" data-scope="${d.scope}">
+      <span class="dc-scope ${d.scope==='std'?'scope-std':'scope-cross'}">${d.scope==='std'?'Standard-level':'Cross-standard'}</span>
+      <div class="dc-code">${d.code}</div>
+      <h3 class="serif">${d.title}</h3>
+      <p>${d.desc}</p>
+      <div class="dc-foot"><span>3–5 hours</span><span>Leading · Master</span></div>
+    </article>`;
+  let html = `<div class="deep-note"><span class="ic">For Leading &amp; Master</span><span>Deep modules are self-directed inquiry for the Leading and Master Teacher stages. The reading, inquiry tasks and evidence they generate feed directly into certification portfolios.</span></div>`;
+  html += `<div class="deep-sub">Standard-level inquiry — ${stdLevel.length} modules</div><div class="deep-grid" data-block="std">${stdLevel.map(card).join("")}</div>`;
+  html += `<div class="deep-sub" style="margin-top:32px">Cross-standard themes — ${cross.length} modules</div><div class="deep-grid" data-block="cross">${cross.map(card).join("")}</div>`;
+  p.innerHTML = html;
+}
+
+// ─────────────────────── FILTER ───────────────────────
+function filter() {
+  const q = query.trim().toLowerCase();
+  const panel = document.getElementById("panel-" + activeTier);
+  let visible = 0;
+
+  if (activeTier === "micro") {
+    panel.querySelectorAll(".mod").forEach(m => {
+      const okStd = activeStd === "all" || m.dataset.std == activeStd;
+      const okQ = !q || m.dataset.code.toLowerCase().includes(q) || m.dataset.title.includes(q);
+      const show = okStd && okQ;
+      m.style.display = show ? "" : "none";
+      if (show) {
+        visible++;
+        const a = m.querySelector(".anchor-now");
+        a.innerHTML = focusStage >= 0 ? `→ <b>${m.dataset.code}.${focusStage+1}</b>` : "";
+        m.querySelectorAll(".stage-dot").forEach((d,i)=>d.classList.toggle("focus", i===focusStage));
+      }
+    });
+    panel.querySelectorAll(".sub-group").forEach(g => { g.style.display = [...g.querySelectorAll(".mod")].some(m=>m.style.display!=="none") ? "" : "none"; });
+    panel.querySelectorAll(".std-group").forEach(g => { g.style.display = [...g.querySelectorAll(".sub-group")].some(x=>x.style.display!=="none") ? "" : "none"; });
+  } else if (activeTier === "core") {
+    panel.querySelectorAll(".core-card").forEach(c => {
+      const okStd = activeStd === "all" || c.dataset.std == activeStd;
+      const okQ = !q || c.dataset.code.toLowerCase().includes(q) || c.dataset.title.includes(q);
+      const show = okStd && okQ; c.style.display = show ? "" : "none"; if (show) visible++;
+    });
+  } else {
+    panel.querySelectorAll(".deep-card").forEach(c => {
+      const okStd = activeStd === "all" || c.dataset.std == activeStd;
+      const okQ = !q || c.dataset.code.toLowerCase().includes(q) || c.dataset.title.includes(q);
+      const show = okStd && okQ; c.style.display = show ? "" : "none"; if (show) visible++;
+    });
+    panel.querySelectorAll(".deep-grid").forEach(g => { g.previousElementSibling.style.display = g.previousElementSibling.classList.contains("deep-sub") && ![...g.querySelectorAll(".deep-card")].some(c=>c.style.display!=="none") ? "none" : ""; });
+  }
+
+  document.getElementById("empty").style.display = visible === 0 ? "block" : "none";
+  const noun = activeTier === "micro" ? "Micro module" : activeTier === "core" ? "Core module" : "Deep module";
+  document.getElementById("resultCount").textContent = `${visible} ${noun}${visible===1?"":"s"}`;
+}
+
+// ─────────────────────── TIER TABS ───────────────────────
+document.querySelectorAll(".tier-tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tier-tab").forEach(x=>x.classList.remove("on"));
+  t.classList.add("on");
+  activeTier = t.dataset.tier;
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("on"));
+  document.getElementById("panel-"+activeTier).classList.add("on");
+  // stage seg only meaningful for micro
+  document.getElementById("stageSeg").style.opacity = activeTier === "micro" ? "1" : ".4";
+  document.getElementById("stageSeg").style.pointerEvents = activeTier === "micro" ? "auto" : "none";
+  buildRail(); filter();
+});
+
+// ─────────────────────── SEARCH + STAGE ───────────────────────
+document.getElementById("q").addEventListener("input", e => { query = e.target.value; filter(); });
+document.getElementById("stageSeg").querySelectorAll("button").forEach(b => b.onclick = () => {
+  document.getElementById("stageSeg").querySelectorAll("button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); focusStage = +b.dataset.stage; filter();
+});
+
+// ─────────────────────── INIT ───────────────────────
+buildMicro(); buildCore(); buildDeep(); buildRail();
+// open a tier from hash (#core / #deep)
+const h = (location.hash || "").replace("#","");
+if (["micro","core","deep"].includes(h)) document.querySelector(`.tier-tab[data-tier="${h}"]`).click();
+else filter();
+
+// ─────────────────────── TWEAKS ───────────────────────
+const body = document.body;
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{ "accent":"terracotta", "serif":"on", "mode":"light" }/*EDITMODE-END*/;
+function applyTweaks(t) {
+  body.dataset.accent=t.accent; body.dataset.serif=t.serif; body.dataset.mode=t.mode;
+  document.querySelectorAll('#tw-accent .tw-swatch').forEach(s=>s.classList.toggle('on',s.dataset.v===t.accent));
+  document.querySelectorAll('#tw-serif .tw-toggle').forEach(s=>s.classList.toggle('on',s.dataset.v===t.serif));
+  document.querySelectorAll('#tw-mode .tw-toggle').forEach(s=>s.classList.toggle('on',s.dataset.v===t.mode));
+}
+let tweaks = { ...TWEAK_DEFAULTS };
+applyTweaks(tweaks);
+function setTweak(k,v){ tweaks[k]=v; applyTweaks(tweaks); try{ window.parent.postMessage({type:'__edit_mode_set_keys',edits:{[k]:v}},'*'); }catch(e){} }
+document.querySelectorAll('#tw-accent .tw-swatch').forEach(s=>s.onclick=()=>setTweak('accent',s.dataset.v));
+document.querySelectorAll('#tw-serif .tw-toggle').forEach(s=>s.onclick=()=>setTweak('serif',s.dataset.v));
+document.querySelectorAll('#tw-mode .tw-toggle').forEach(s=>s.onclick=()=>setTweak('mode',s.dataset.v));
+window.addEventListener('message',(e)=>{ const t=e.data&&e.data.type; if(t==='__activate_edit_mode')document.getElementById('tweaks').classList.add('open'); if(t==='__deactivate_edit_mode')document.getElementById('tweaks').classList.remove('open'); });
+window.parent.postMessage({type:'__edit_mode_available'},'*');
+document.getElementById('tw-close').onclick=()=>{ document.getElementById('tweaks').classList.remove('open'); window.parent.postMessage({type:'__edit_mode_dismissed'},'*'); };
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#lang button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); });
+</script>
+
+<script src="homepage-i18n.js"></script>
+<script src="site-i18n.js"></script>
+<script src="materials-10.3.js"></script>
+<script>
+/* Make modules with real content open the Module reader (Standard 10.3 pilot). */
+(function(){
+  const avail = window.TQI_MATERIALS || {};
+  const links = [
+    ['.mod[data-code="10.3.4"]', '10.3.4.2'],
+    ['.core-card[data-code="10.3"]', '10.3.CORE.2'],
+    ['.deep-card[data-code="10.DEEP.LD"]', '10.DEEP.LD'],
+  ];
+  function decorate(){
+    links.forEach(function(pair){
+      const sel = pair[0], mcode = pair[1];
+      if(!avail[mcode]) return;
+      document.querySelectorAll(sel).forEach(function(card){
+        if(card.dataset.reader) return;
+        card.dataset.reader = mcode;
+        card.style.cursor = 'pointer';
+        card.title = 'Open reading';
+        card.addEventListener('click', function(){ location.href = 'module.html?code=' + encodeURIComponent(mcode); });
+        const b = document.createElement('div');
+        b.textContent = 'Open reading →';
+        b.style.cssText = 'margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-deep);font-weight:500;';
+        card.appendChild(b);
+      });
+    });
+  }
+  decorate();
+  // re-decorate if panels re-render (tier switch)
+  document.querySelectorAll('.tier-tab').forEach(function(t){ t.addEventListener('click', function(){ setTimeout(decorate, 60); }); });
+})();
+</script>
+<script src="correction-widget.js"></script>
+</body>
+</html>
